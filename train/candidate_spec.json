@@ -1,37 +1,50 @@
 {
-  "kind": "token_dag",
-  "name": "Joint return-speed t002",
-  "origin": "hyperparameter_search",
-  "candidate_id": "return_speed_v1_t002",
-  "candidate_sha256": "df9a4634f2e66057c737fe004d362d0749eb769a6b897df40d49304763368ffa",
-  "architecture_contract_sha256": "5ae054c99e0d9a2ca29b464d50638457b5e8ef58aba5884cb21f21b69909b8a5",
-  "spec": {
-    "nodes": [
-      {
-        "h": "H0",
-        "id": "n0",
-        "op": "joint_attention",
-        "r": "R0"
-      },
-      {
-        "id": "n1",
-        "input": "n0.H",
-        "op": "swiglu"
-      },
-      {
-        "id": "n2",
-        "input": "n0.R",
-        "op": "swiglu"
-      }
-    ],
-    "readout": {
-      "sources": [
-        "n1",
-        "n2"
-      ]
-    },
-    "schema": "supermimic.policy.token_dag.v1"
-  },
-  "index": 6,
-  "seed": 1
+  "candidate_id": "policy-cfg-v1:9bddb128f3bf26acfa32eda0d8425f5aedf28208a10afdbde1dc062813812b73",
+  "cfg_live_sha256": "92528c892c22981b73f6bbec27cdf2c0f39262c8e5de9146760ff22ca515a897",
+  "kind": "policy_cfg_v1",
+  "policy_export_sha256": "d6d7f3a80d8ae113f8fb6438fd733636163e4ed304ea80eb0f5c9e5e1f2dd963",
+  "setting": {
+    "kind": "token_policy",
+    "model": {
+      "heads": 4,
+      "hidden": 512,
+      "nodes": [
+        {
+          "h": "H0",
+          "id": "n0",
+          "op": "joint_attention",
+          "r": "R0"
+        },
+        {
+          "id": "n1",
+          "input": "n0.H",
+          "op": "swiglu"
+        },
+        {
+          "id": "n2",
+          "input": "n0.R",
+          "op": "swiglu"
+        }
+      ],
+      "readout": [
+        {
+          "count": 14,
+          "pool": "flatten",
+          "sources": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "count": 15,
+          "pool": "flatten",
+          "sources": [
+            "n1",
+            "n2"
+          ]
+        }
+      ],
+      "width": 192
+    }
+  }
 }

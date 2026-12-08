@@ -79,28 +79,19 @@ def install(architecture_file=None):
     from unisupermimic.tasks.motion_tracking.g1.supermimic import evaluate
     from unisupermimic.rl.logging import SuperMimicLogger
     cls=SuperMimicLearner
-    old_make=cls._make_policy
+    from frozen_cfg import build
+
     def factory(self):
-        if ARCH is None or ARCH["kind"]=="native": return old_make(self)
-        policy=make_policy(ARCH)
-        if self.cfg.pi_opt=="muon":
-            # Upstream MuonAdam uses Muon on Linear layers [1:-1] of each listed module.
-            # Hidden = every Linear inside blocks plus the readout; stems and action head stay on Adam.
-            hidden=[m for m in policy.blocks.modules() if isinstance(m,torch.nn.Linear)]+[policy.read]
-            object.__setattr__(policy,"enc",torch.nn.ModuleList([policy.stem_r,*hidden,policy.action]))
-            object.__setattr__(policy,"dec",torch.nn.ModuleList([]))
-        return policy
+        return build(ARCH, muon=self.cfg.pi_opt == "muon")
     cls._make_policy=factory
 
-    old_eval=evaluate.load_policy
     def eval_factory(env,checkpoint,device=None):
-        arch=checkpoint.get("policy_architecture")
-        if arch is None or arch["kind"]=="native": return old_eval(env,checkpoint,device)
         from unisupermimic.rl.algos.supermimic import networks
         networks.AMP_DTYPE=torch.bfloat16 if checkpoint["args"].get("amp")=="bf16" else None
-        policy=make_policy(arch).to(device or env.device)
-        policy.load_state_dict(checkpoint["pi"]); policy.eval()
-        return policy
+        policy=build(checkpoint["policy_architecture"],muon=False,checkpoint=checkpoint)
+        policy.to(device or env.device)
+        policy.load_state_dict(checkpoint["pi"],strict=True)
+        return policy.eval()
     evaluate.load_policy=eval_factory
 
     old_init=cls.__init__

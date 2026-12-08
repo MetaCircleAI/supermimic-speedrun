@@ -1,0 +1,111 @@
+{
+  "run_code_sha256": "56693884ca7c63aba27edb9404ef3d78deffa7c34794b4516e2977068935b51c",
+  "note": "Published files are byte-identical to the files that ran, except runtime/frozen_cfg.py. The publication loader accepts fresh code/snapshot identities and the original checkpoint identity only when original/identity.json, run_code_sha256 and every published source hash in this manifest agree. The original run hashes and artifacts are unchanged.",
+  "files": {
+    "code/candidate_spec.json": {
+      "published_sha256": "f9341f536b06f97cc2f6c1416e05016c3c5b70134f553b0d44afbf67f52a5d54",
+      "run_sha256": "f9341f536b06f97cc2f6c1416e05016c3c5b70134f553b0d44afbf67f52a5d54",
+      "identical": true
+    },
+    "code/common.py": {
+      "published_sha256": "a172f6434fc4b6183e08b0e15efd9156ae9ec9422d62101cbc74dbb927977b6f",
+      "run_sha256": "a172f6434fc4b6183e08b0e15efd9156ae9ec9422d62101cbc74dbb927977b6f",
+      "identical": true
+    },
+    "code/engine/install_fast.py": {
+      "published_sha256": "f1b928d919cb4b8cd08ca499ade833d4315562b7cc56c9fb1a646a0386ecfe0c",
+      "run_sha256": "f1b928d919cb4b8cd08ca499ade833d4315562b7cc56c9fb1a646a0386ecfe0c",
+      "identical": true
+    },
+    "code/engine/install_wmgraph.py": {
+      "published_sha256": "b9a81cb2143275c42608afc147e96c8978cde96afdc881aee6de0855e0c30132",
+      "run_sha256": "b9a81cb2143275c42608afc147e96c8978cde96afdc881aee6de0855e0c30132",
+      "identical": true
+    },
+    "code/engine/learner_optimized.build.json": {
+      "published_sha256": "c817cca84182efd276eb1007cd686b9970b13b9cdf5a46d021db0a69e5bb31b6",
+      "run_sha256": "c817cca84182efd276eb1007cd686b9970b13b9cdf5a46d021db0a69e5bb31b6",
+      "identical": true
+    },
+    "code/engine/learner_optimized.py": {
+      "published_sha256": "26799073e95f56014e4c4737c8c510bb74c127453cdd8f9eeee717bf9e969c08",
+      "run_sha256": "26799073e95f56014e4c4737c8c510bb74c127453cdd8f9eeee717bf9e969c08",
+      "identical": true
+    },
+    "code/engine/train_entry_wmgraph.py": {
+      "published_sha256": "8fb4f64973fa7e7da7cb59feb7aac67029e4523d3562719a40590b4197425da8",
+      "run_sha256": "8fb4f64973fa7e7da7cb59feb7aac67029e4523d3562719a40590b4197425da8",
+      "identical": true
+    },
+    "code/engine/wm_graph.py": {
+      "published_sha256": "6d901e0d1ebb76a33b699b01a801c69ace05e37cbf71fcfff7dbfa6ae0d6a798",
+      "run_sha256": "6d901e0d1ebb76a33b699b01a801c69ace05e37cbf71fcfff7dbfa6ae0d6a798",
+      "identical": true
+    },
+    "code/engine/wmgraph.build.json": {
+      "published_sha256": "de848b28eee3ae91fa548de9e74154f2b8a585305a095e56c72bb8012e4e058f",
+      "run_sha256": "de848b28eee3ae91fa548de9e74154f2b8a585305a095e56c72bb8012e4e058f",
+      "identical": true
+    },
+    "code/eval_one.py": {
+      "published_sha256": "9642ca7a9cb174ec91fcfeb5c7d8b2431471c76135e7dfbfec5562b0d3b5ea39",
+      "run_sha256": "9642ca7a9cb174ec91fcfeb5c7d8b2431471c76135e7dfbfec5562b0d3b5ea39",
+      "identical": true
+    },
+    "code/launch_train.py": {
+      "published_sha256": "4e93a330aa629ee1a8fe9fa0f843d04cd5728ced33e5072a14d425779ce8de0c",
+      "run_sha256": "4e93a330aa629ee1a8fe9fa0f843d04cd5728ced33e5072a14d425779ce8de0c",
+      "identical": true
+    },
+    "code/pipeline.py": {
+      "published_sha256": "84b5f4b78b9f21ec47a71cbc928fd971ecf303580514b63bf773bc93c4ca4f01",
+      "run_sha256": "84b5f4b78b9f21ec47a71cbc928fd971ecf303580514b63bf773bc93c4ca4f01",
+      "identical": true
+    },
+    "code/run_variant.py": {
+      "published_sha256": "4d331689ce12d96e25e5083313c86e7a4327dd1f89af1073f0f9237589da53e2",
+      "run_sha256": "4d331689ce12d96e25e5083313c86e7a4327dd1f89af1073f0f9237589da53e2",
+      "identical": true
+    },
+    "code/runtime/boundary_fix.py": {
+      "published_sha256": "f3af1a9cbbb23355622aa64267e2e5fb7e0f4904de036d722535e93b64bf0a4c",
+      "run_sha256": "f3af1a9cbbb23355622aa64267e2e5fb7e0f4904de036d722535e93b64bf0a4c",
+      "identical": true
+    },
+    "code/runtime/cfg_live.py": {
+      "published_sha256": "92528c892c22981b73f6bbec27cdf2c0f39262c8e5de9146760ff22ca515a897",
+      "run_sha256": "92528c892c22981b73f6bbec27cdf2c0f39262c8e5de9146760ff22ca515a897",
+      "identical": true
+    },
+    "code/runtime/frozen_cfg.py": {
+      "published_sha256": "a60d9b307e4cfbefa1b9907be9b35bc024cb26b0fcf8c00adac7514b9de7b26b",
+      "run_sha256": "539c76ce1b3815065f6f9ed3ebd7baa440663c936ece0030957dbb388bd87c9b",
+      "identical": false
+    },
+    "code/runtime/hooks.py": {
+      "published_sha256": "6aba19ba02ef1ecc5bd67063acedf2cd42c07bb8607cc07f89c883362d16e8c2",
+      "run_sha256": "6aba19ba02ef1ecc5bd67063acedf2cd42c07bb8607cc07f89c883362d16e8c2",
+      "identical": true
+    },
+    "code/runtime/policy_dag.py": {
+      "published_sha256": "f022fcf9f8aa5a5cbeeb88f9e8fd6c24ab9a83fd76363dd33200879129942cff",
+      "run_sha256": "f022fcf9f8aa5a5cbeeb88f9e8fd6c24ab9a83fd76363dd33200879129942cff",
+      "identical": true
+    },
+    "code/runtime/policy_export.py": {
+      "published_sha256": "d6d7f3a80d8ae113f8fb6438fd733636163e4ed304ea80eb0f5c9e5e1f2dd963",
+      "run_sha256": "d6d7f3a80d8ae113f8fb6438fd733636163e4ed304ea80eb0f5c9e5e1f2dd963",
+      "identical": true
+    },
+    "code/runtime/specs.py": {
+      "published_sha256": "b269a93376ecfa8c9f7dd72931d794e460133b408537b09ddf5a72094113e041",
+      "run_sha256": "b269a93376ecfa8c9f7dd72931d794e460133b408537b09ddf5a72094113e041",
+      "identical": true
+    },
+    "code/train_entry.py": {
+      "published_sha256": "e9552b2a0deb2f5318e9dafcecc54c8647f817a068ed9ea87bdf17db533a2d66",
+      "run_sha256": "e9552b2a0deb2f5318e9dafcecc54c8647f817a068ed9ea87bdf17db533a2d66",
+      "identical": true
+    }
+  }
+}

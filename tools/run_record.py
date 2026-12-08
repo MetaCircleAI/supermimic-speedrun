@@ -22,6 +22,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_ID = "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a"
 UPSTREAM = "d78a5e2bc26ee26c3a94ae10418b7fb9018836ee"
 RECORDS = {
+    "2026-12-08_cfg07_muon": dict(
+        code_id="3176521e38aed6e4c7d3ac267af41cf90ac79dcd1acf4873dc0e94b90cf2b724",
+        helper="pipeline.py",
+        helper_id="84b5f4b78b9f21ec47a71cbc928fd971ecf303580514b63bf773bc93c4ca4f01",
+        run="r1325_env1", iterations=1325,
+        plan=dict(profile='speedrun_train',
+                  overrides={'algo.lr': 0.001469693845669907, 'algo.lr_decay_iters': 250000, 'algo.pi_ema': 0.98, 'algo.wm_only_iters': 80, 'algo.ckpt_every': 2000, 'algo.pi_opt': 'muon', 'algo.wm_opt': 'muon'})),
     "2026-11-26_joint_muon": dict(
         code_id="dc1cb6a9ccfe4230ab7bc71c201ee7ccbc3ecae67a4f165179f4d831252f5faa",
         helper="pipeline.py",

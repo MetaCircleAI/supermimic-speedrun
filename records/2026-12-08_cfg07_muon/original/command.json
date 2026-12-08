@@ -1,0 +1,27 @@
+{
+  "args": [
+    "python",
+    "code/train_entry.py",
+    "algo.seed=1",
+    "algo.iterations=1325",
+    "algo.pi_opt=muon",
+    "algo.wm_opt=muon",
+    "algo.lr=0.001469693845669907",
+    "algo.wm_only_iters=80",
+    "algo.pi_ema=0.98",
+    "algo.no_sync=true",
+    "algo.compile=true",
+    "algo.amp=bf16",
+    "algo.ckpt_every=2000",
+    "algo.log_every=25",
+    "algo.log_backend=no_print",
+    "env.commands.motion.motion_files=[data/bones_seed_compact.pt]",
+    "training.log_dir=runs/r1325_env1",
+    "algo.lr_decay_iters=250000",
+    "env.seed=1"
+  ],
+  "gpu": 0,
+  "iterations": 1325,
+  "smoke": false,
+  "resume": false
+}

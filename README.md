@@ -2,7 +2,7 @@
 
 How fast can one H100 train a humanoid to track 129,487 human motions?
 
-**Current record: 16.08 minutes.** The single-H100 training curve of the
+**Current record: 9.72 minutes.** The single-H100 training curve of the
 [SuperMimic paper](https://arxiv.org/abs/2610.28480) reaches this level at about 3 hours, and the original
 [Uni-SuperMimic](https://github.com/Motphys/Uni-SuperMimic) policy takes about 65 minutes with the
 same engineering used here.
@@ -35,7 +35,13 @@ Details are in [RULES.md](RULES.md).
 | ---: | ---: | :--- | :--- | :--- | :--- |
 | 1 | ~65 min | Baseline: Uni-SuperMimic MLP policy and Adam recipe (lr 4e-4), with the engineering below | 2026-11-09 | [log](records/2026-11-09_mlp_baseline/README.md) | Uni-SuperMimic authors (policy, recipe); engineering and timing @bangzhehuang (MetaCircle AI) |
 | 2 | 27.57 min | Joint token policy (see below), Adam lr 8e-4, 2,600 iterations | 2026-11-09 | [log](records/2026-11-09_joint_adam/README.md) | @bangzhehuang (MetaCircle AI) |
-| 3 | **16.08 min** | Muon for policy and world model, lr 1.2e-3, 1,600 iterations | 2026-11-26 | [log](records/2026-11-26_joint_muon/README.md) | @bangzhehuang (MetaCircle AI) |
+| 3 | 16.08 min | Muon for policy and world model, lr 1.2e-3, 1,600 iterations | 2026-11-26 | [log](records/2026-11-26_joint_muon/README.md) | @bangzhehuang (MetaCircle AI) |
+| 4 | **9.72 min** | `CFG07` token policy (identical 3-node backbone + `[14, 15]` split readout), Muon lr 1.47e-3, 1,325 iterations | 2026-12-08 | [log](records/2026-12-08_cfg07_muon/README.md) | @guoshaoyang-pku (MetaCircle AI) |
+
+Row 4 passed two independent H100 evaluations on the pinned official library
+(0.9382560253 and 0.9382653236). Its training time is from the submitted logs;
+see the [maintainer audit](records/2026-12-08_cfg07_muon/maintainer/README.md) for
+data equivalence, evaluation evidence and loading checks.
 
 The baseline time is the first full-library-evaluated checkpoint above the target in a longer
 run, read from the upstream learner clock.

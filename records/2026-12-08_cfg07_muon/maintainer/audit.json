@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "data_sha256": "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a",
+  "checkpoint_sha256": "5b0739d89f59de017fe369c05fe79feababb897d4d5c49b17cf9e903460e732b",
+  "clip_index_sha256": "123dda9bdff9c075cb5112f5114e96d24b8d5b473159eb4a8d0249f668a7c743",
+  "runs": [
+    {
+      "host": "huangbangzhe3-0",
+      "n_clips": 129487,
+      "n_failed": 663,
+      "norm_return": 0.938256025314331,
+      "mean_float64": 0.9382559516273531,
+      "norm_return_framew": 0.9414331316947937,
+      "frame_mean_float64": 0.9414330290168923,
+      "qualifies": true,
+      "wall_seconds": 1172.2981964927167,
+      "per_clip_sha256": "292908f334d8af760e4f2cadc218999b34e6f51d90abd1772564861607918ce4",
+      "summary_sha256": "f0726ee9f1e5d96bfc685b644918dbf5239817fffde3243044d9b650b06a211c"
+    },
+    {
+      "host": "huangbangzhe4-0",
+      "n_clips": 129487,
+      "n_failed": 654,
+      "norm_return": 0.938265323638916,
+      "mean_float64": 0.9382652853415735,
+      "norm_return_framew": 0.9414573907852173,
+      "frame_mean_float64": 0.9414572936633677,
+      "qualifies": true,
+      "wall_seconds": 1197.7939557982609,
+      "per_clip_sha256": "4c3ff04833a5da87b1148777eab9702b6c12bf78bc3a38d995d17cc15547e037",
+      "summary_sha256": "d89c43af767583134d80a481a4addf56a06a8f42c2f49626a5c7af3d127117de"
+    }
+  ],
+  "both_qualify": true,
+  "cross_host": {
+    "absolute_mean_score_difference": 9.298324584960938e-06,
+    "identical_per_clip_files": false,
+    "identical_clip_scores": 179,
+    "mean_absolute_clip_difference": 0.0011276032746713096,
+    "max_absolute_clip_difference": 0.5903685688972473,
+    "failure_flags_differ": 61
+  },
+  "training_time_independently_verified": false,
+  "submitted_result": {
+    "per_clip_sha256": "41f216988bb29939a268ed55d799fede1cd83402f4288dd56eaf2b9942d717dc",
+    "norm_return": 0.9382727742195129,
+    "mean_float64": 0.9382727752802679,
+    "n_failed": 657,
+    "evaluation_data_sha256": "f87d4ec35ea6549b3f59b51df5863c2d7afe6ede677f5a0f10a49d394c125b56",
+    "official_checks": [
+      {
+        "host": "huangbangzhe3-0",
+        "mean_score_change": -1.6748905181884766e-05,
+        "failure_flags_differ": 62,
+        "mean_absolute_clip_difference": 0.0011384356371607657
+      },
+      {
+        "host": "huangbangzhe4-0",
+        "mean_score_change": -7.450580596923828e-06,
+        "failure_flags_differ": 57,
+        "mean_absolute_clip_difference": 0.001140220242847417
+      }
+    ]
+  }
+}

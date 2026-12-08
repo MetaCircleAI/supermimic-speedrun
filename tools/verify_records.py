@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = 0.9363
-RECORDS = [("2026-11-26_joint_muon", 1600), ("2026-11-09_joint_adam", 2600)]
+RECORDS = [("2026-12-08_cfg07_muon", 1325), ("2026-11-26_joint_muon", 1600), ("2026-11-09_joint_adam", 2600)]
 BASELINE = "2026-11-09_mlp_baseline"
 
 
@@ -115,6 +115,8 @@ def verify_full_record(name, steps):
     score, clips, failed = clip_mean(archive / f"eval/{steps:06d}.json", summary)
     if score <= TARGET:
         raise ValueError(f"{name}: recomputed normalized return is not above the target")
+    if (folder / "maintainer/SHA256SUMS").is_file():
+        check_manifest(folder / "maintainer")
     print(f"{name}: verified final weights, {clips} distinct clips, {failed} failed, mean={score:.10f}")
 
 

@@ -1,0 +1,21 @@
+{
+  "norm_return": 0.9382727742195129,
+  "norm_return_framew": 0.9414520859718323,
+  "n_failed": 657,
+  "checkpoint_iteration": 1325,
+  "training_wall_seconds": 578.7158529758453,
+  "evaluation_wall_seconds": 1126.4734783172607,
+  "evaluation_scope": "full_library",
+  "n_clips": 129487,
+  "failure_rate": 0.005073868419223551,
+  "experiment_identity": {
+    "candidate": "policy-cfg-v1:9bddb128f3bf26acfa32eda0d8425f5aedf28208a10afdbde1dc062813812b73",
+    "data": "f87d4ec35ea6549b3f59b51df5863c2d7afe6ede677f5a0f10a49d394c125b56",
+    "profile": "speedrun_train",
+    "code": "56693884ca7c63aba27edb9404ef3d78deffa7c34794b4516e2977068935b51c"
+  },
+  "checkpoint_sha256": "5b0739d89f59de017fe369c05fe79feababb897d4d5c49b17cf9e903460e732b",
+  "eval_completed_at": 1796730118.0975783,
+  "evaluator_version": "infra_v3_terminal_bin_fix",
+  "eval_seed": 0
+}
