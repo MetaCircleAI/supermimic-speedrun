@@ -115,6 +115,8 @@ def verify_full_record(name, steps):
     score, clips, failed = clip_mean(archive / f"eval/{steps:06d}.json", summary)
     if score <= TARGET:
         raise ValueError(f"{name}: recomputed normalized return is not above the target")
+    if (folder / "maintainer/SHA256SUMS").is_file():
+        check_manifest(folder / "maintainer")
     print(f"{name}: verified final weights, {clips} distinct clips, {failed} failed, mean={score:.10f}")
 
 

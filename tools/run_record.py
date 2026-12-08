@@ -23,7 +23,7 @@ DATA_ID = "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a"
 UPSTREAM = "d78a5e2bc26ee26c3a94ae10418b7fb9018836ee"
 RECORDS = {
     "2026-12-08_cfg07_muon": dict(
-        code_id="22c3f95817a9d520cc4498abbfec93cc1022635822aa4059afdc9476c1ac2cc9",
+        code_id="3176521e38aed6e4c7d3ac267af41cf90ac79dcd1acf4873dc0e94b90cf2b724",
         helper="pipeline.py",
         helper_id="84b5f4b78b9f21ec47a71cbc928fd971ecf303580514b63bf773bc93c4ca4f01",
         run="r1325_env1", iterations=1325,

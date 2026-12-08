@@ -38,6 +38,11 @@ Details are in [RULES.md](RULES.md).
 | 3 | 16.08 min | Muon for policy and world model, lr 1.2e-3, 1,600 iterations | 2026-11-26 | [log](records/2026-11-26_joint_muon/README.md) | @bangzhehuang (MetaCircle AI) |
 | 4 | **9.72 min** | `CFG07` token policy (identical 3-node backbone + `[14, 15]` split readout), Muon lr 1.47e-3, 1,325 iterations | 2026-12-08 | [log](records/2026-12-08_cfg07_muon/README.md) | @guoshaoyang-pku (MetaCircle AI) |
 
+Row 4 passed two independent H100 evaluations on the pinned official library
+(0.9382560253 and 0.9382653236). Its training time is from the submitted logs;
+see the [maintainer audit](records/2026-12-08_cfg07_muon/maintainer/README.md) for
+data equivalence, evaluation evidence and loading checks.
+
 The baseline time is the first full-library-evaluated checkpoint above the target in a longer
 run, read from the upstream learner clock.
 

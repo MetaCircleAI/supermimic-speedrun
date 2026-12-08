@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "mode": "smoke",
+  "scored": false,
+  "policy_parameters": 2402653,
+  "action_shape": [
+    2,
+    29
+  ],
+  "seconds": 19.529463512822986,
+  "checkpoint_sha256": "5b0739d89f59de017fe369c05fe79feababb897d4d5c49b17cf9e903460e732b",
+  "evaluation_data_sha256": "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a",
+  "evaluation_seed": 0,
+  "host": "huangbangzhe3-0",
+  "peak_torch_memory_bytes": 8651887616
+}

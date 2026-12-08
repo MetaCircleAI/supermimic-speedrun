@@ -1,6 +1,6 @@
 {
   "run_code_sha256": "56693884ca7c63aba27edb9404ef3d78deffa7c34794b4516e2977068935b51c",
-  "note": "Published files are byte-identical to the files that ran, except runtime/frozen_cfg.py (adapted to also accept tree_id(snapshot) when invoked via run_record.py --record).",
+  "note": "Published files are byte-identical to the files that ran, except runtime/frozen_cfg.py. The publication loader accepts fresh code/snapshot identities and the original checkpoint identity only when original/identity.json, run_code_sha256 and every published source hash in this manifest agree. The original run hashes and artifacts are unchanged.",
   "files": {
     "code/candidate_spec.json": {
       "published_sha256": "f9341f536b06f97cc2f6c1416e05016c3c5b70134f553b0d44afbf67f52a5d54",
@@ -78,7 +78,7 @@
       "identical": true
     },
     "code/runtime/frozen_cfg.py": {
-      "published_sha256": "6c919c51b1be9f872dca84d8c0cbfc9bc7fa9ec2880a13d259e50d1303dc1297",
+      "published_sha256": "a60d9b307e4cfbefa1b9907be9b35bc024cb26b0fcf8c00adac7514b9de7b26b",
       "run_sha256": "539c76ce1b3815065f6f9ed3ebd7baa440663c936ece0030957dbb388bd87c9b",
       "identical": false
     },

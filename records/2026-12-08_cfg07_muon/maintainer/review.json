@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "decision": "accept_record",
+  "review_date": "2026-12-09",
+  "reviewed_pr_head": "4be5ec0aa2f7dfded4b744fc6c5d104f21286b53",
+  "checkpoint_sha256": "5b0739d89f59de017fe369c05fe79feababb897d4d5c49b17cf9e903460e732b",
+  "official_data_sha256": "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a",
+  "submitted_training_data_sha256": "f87d4ec35ea6549b3f59b51df5863c2d7afe6ede677f5a0f10a49d394c125b56",
+  "data_alias": {
+    "accepted": true,
+    "proof": "data_equivalence.json",
+    "modified_zip_root_name_fields": 14,
+    "payload_bytes_modified": 0,
+    "full_file_sha256_reconstructed": true,
+    "official_launcher_data_hash_unchanged": true
+  },
+  "independent_evaluation": {
+    "both_qualify": true,
+    "target": 0.9363,
+    "scores": [0.938256025314331, 0.938265323638916],
+    "failed_clips": [663, 654],
+    "clips_per_evaluation": 129487,
+    "evaluation_seed": 0,
+    "num_envs": 16384,
+    "audit": "audit.json",
+    "evidence": "evaluations_v2.tar.gz",
+    "evidence_sha256": "ae6fedbc48bf88f64805bcbef587b38e712319cbd4f9370e7510087e223d0d49"
+  },
+  "publication_loader": {
+    "fixed": true,
+    "loader_sha256": "a60d9b307e4cfbefa1b9907be9b35bc024cb26b0fcf8c00adac7514b9de7b26b",
+    "snapshot_sha256": "3176521e38aed6e4c7d3ac267af41cf90ac79dcd1acf4873dc0e94b90cf2b724",
+    "cpu_regression_tests_passed": 13,
+    "h100_strict_loading_and_simulator_step_passed": true,
+    "smoke_receipt": "loader_smoke.receipt.json"
+  },
+  "training_evidence": {
+    "reported_seconds": 583.314370250795,
+    "independently_retimed": false,
+    "pre_run_declaration": "../original/launch_request.json",
+    "declaration_in_train_log": false,
+    "separate_archived_declaration_accepted": true,
+    "budget_and_checkpoint_iteration": 1325,
+    "training_seeds": [1, 1],
+    "original_artifacts_unchanged": true
+  }
+}

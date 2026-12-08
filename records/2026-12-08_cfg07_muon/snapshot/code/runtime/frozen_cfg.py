@@ -19,6 +19,23 @@ def code_identity():
     return digest(json.dumps(files, sort_keys=True).encode())
 
 
+def archived_identity(identity):
+    record = ROOT.parent.parent
+    provenance = record / "PROVENANCE.json"
+    original = record / "original" / "identity.json"
+    if not provenance.is_file() or not original.is_file():
+        return False
+    provenance = json.loads(provenance.read_text())
+    published = {"code/" + str(p.relative_to(ROOT)): digest(p.read_bytes())
+                 for p in ROOT.rglob("*")
+                 if p.is_file() and "__pycache__" not in p.parts}
+    expected = {name: entry["published_sha256"]
+                for name, entry in provenance["files"].items()}
+    return (published == expected
+            and identity == json.loads(original.read_text())
+            and identity["code"] == provenance["run_code_sha256"])
+
+
 def validate(arch, checkpoint=None):
     expected = json.loads((ROOT / "candidate_spec.json").read_text())
     code = code_identity()
@@ -28,7 +45,9 @@ def validate(arch, checkpoint=None):
         raise ValueError("Frozen CFG architecture or code identity mismatch")
     if checkpoint is not None:
         identity = checkpoint["experiment_identity"]
-        if identity["candidate"] != arch["candidate_id"] or identity["code"] != code:
+        if (identity["candidate"] != arch["candidate_id"]
+                or (identity["code"] not in (code, parent_code)
+                    and not archived_identity(identity))):
             raise ValueError("Checkpoint belongs to a different CFG or code release")
 
 
