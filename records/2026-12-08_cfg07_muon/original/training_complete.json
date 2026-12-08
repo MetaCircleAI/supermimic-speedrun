@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "reason": "iteration budget reached",
+  "iteration": 1325,
+  "target_iterations": 1325,
+  "learner_wall_time_upstream": 580.6279311180115,
+  "process_seconds": 592.7634633039124,
+  "finished_at": 1796728989.4324725,
+  "gpu": "0",
+  "max_cuda_allocated": 35754332160,
+  "policy_recompute": false,
+  "torch": "2.9.1+cu128",
+  "device": "NVIDIA H100 80GB HBM3",
+  "speedrun_seconds": 583.314370250795,
+  "prefill_seconds": 4.626566410064697,
+  "prefill_steps": 64,
+  "final_checkpoint": "ckpt_001325.pt",
+  "timing_definition": "first simulator step of replay prefill -> final checkpoint flushed; startup and evaluation excluded"
+}

@@ -1,0 +1,16 @@
+{
+  "run": "r1325_env1",
+  "iterations": 1325,
+  "algo_seed": 1,
+  "env_seed": 1,
+  "speedrun_seconds": 583.314370250795,
+  "speedrun_minutes": 9.721906170846584,
+  "norm_return": 0.9382727742195129,
+  "passes_target": true,
+  "target": 0.9363,
+  "prefill_seconds": 4.626566410064697,
+  "n_failed": 657,
+  "gpu": 0,
+  "device": "NVIDIA H100 80GB HBM3",
+  "evaluation_returncode": 0
+}

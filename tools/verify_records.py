@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = 0.9363
-RECORDS = [("2026-11-26_joint_muon", 1600), ("2026-11-09_joint_adam", 2600)]
+RECORDS = [("2026-12-08_cfg07_muon", 1325), ("2026-11-26_joint_muon", 1600), ("2026-11-09_joint_adam", 2600)]
 BASELINE = "2026-11-09_mlp_baseline"
 
 

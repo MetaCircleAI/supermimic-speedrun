@@ -1,10 +1,13 @@
 {
   "profile": "speedrun_train",
-  "iterations": 1600,
+  "iterations": 1325,
   "overrides": {
+    "algo.lr": 0.001469693845669907,
+    "algo.lr_decay_iters": 250000,
+    "algo.pi_ema": 0.98,
+    "algo.wm_only_iters": 80,
+    "algo.ckpt_every": 2000,
     "algo.pi_opt": "muon",
-    "algo.wm_opt": "muon",
-    "algo.lr": 0.0012,
-    "algo.ckpt_every": 1000
+    "algo.wm_opt": "muon"
   }
 }
