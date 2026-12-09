@@ -1,0 +1,91 @@
+{
+  "dataset": "BONES-SEED compact (129,487 clips, 47.3M frames)",
+  "hardware": "1x NVIDIA H100 SXM 80GB",
+  "speedrun_threshold": 0.9363,
+  "corpus_runs": 441,
+  "speedrun_progression": [
+    {
+      "name": "MLP + Adam",
+      "iters": null,
+      "wall_min": 65.0,
+      "norm_return": 0.9363,
+      "failed": null
+    },
+    {
+      "name": "Joint + Adam",
+      "iters": 2600,
+      "wall_min": 27.57,
+      "norm_return": null,
+      "failed": null
+    },
+    {
+      "name": "Joint + Muon",
+      "iters": 1600,
+      "wall_min": 16.08,
+      "norm_return": 0.939304,
+      "frame_weighted": 0.9426,
+      "failed": 590
+    },
+    {
+      "name": "CFG07 + Muon (Ours)",
+      "iters": 1325,
+      "wall_min": 9.72,
+      "norm_return": 0.938273,
+      "failed": 657
+    }
+  ],
+  "official_129487_records": [
+    {
+      "tag": "2026-12-08_cfg07_muon",
+      "arch": "CFG07 ([14, 15] split readout)",
+      "iters": 1325,
+      "wall_min": 9.72,
+      "norm_return": 0.938273,
+      "frame_weighted": null,
+      "failed": 657
+    },
+    {
+      "tag": "2026-11-26_joint_muon",
+      "arch": "Joint Attention + SwiGLU",
+      "iters": 1600,
+      "wall_min": 16.08,
+      "norm_return": 0.939304,
+      "frame_weighted": 0.9426,
+      "failed": 590
+    },
+    {
+      "tag": "v2_sota_combo_lr15_6k_cos65_s6000",
+      "arch": "Joint + Cosine LR",
+      "iters": 6000,
+      "wall_min": 101.71,
+      "norm_return": 0.956711,
+      "frame_weighted": 0.955694,
+      "failed": 111
+    },
+    {
+      "tag": "jc_qknorm_2_963f5da5_s5600",
+      "arch": "qknorm_2L_anat + RefSkip",
+      "iters": 5600,
+      "wall_min": 75.86,
+      "norm_return": 0.959826,
+      "frame_weighted": 0.962781,
+      "failed": 143
+    },
+    {
+      "tag": "fal_ev09_refskip_wm_12k_s16000",
+      "arch": "ev0009x13 + RefSkip + SwiGLU WM",
+      "iters": 16000,
+      "wall_min": 164.91,
+      "norm_return": 0.960892,
+      "frame_weighted": 0.959992,
+      "failed": 84
+    }
+  ],
+  "fast1024_queued_for_cert": {
+    "tag": "p1_resume_jc_qknorm_2_281be575_s1600",
+    "arch": "qknorm_2L_anat (w224, h640) + RefSkip",
+    "iters": 3600,
+    "fast1024_norm_return": 0.960504,
+    "fast1024_failed": 0
+  }
+}
