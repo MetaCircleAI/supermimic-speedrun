@@ -1,42 +1,42 @@
 <h1 align="center">SuperMimic · Meta-Model & Architecture Method</h1>
 
 <p align="center">
-  <em>Automated policy–world-model co-design and Joint-Context surrogate optimization on 129,487 BONES-SEED clips (1× H100).</em>
+  <em>Automated policy–world-model co-design, Engine v2 CUDA graphs, and Joint-Context optimization on 129,487 BONES-SEED clips (1× H100).</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/BONES--SEED-129%2C487%20clips-111827" alt="129,487 clips">
-  <img src="https://img.shields.io/badge/Speedrun%20Record-9.72%20min-DC2626" alt="9.72 min">
-  <img src="https://img.shields.io/badge/Peak%20Norm%20Return-0.9609-2563EB" alt="0.9609">
-  <img src="https://img.shields.io/badge/Joint--Context%20Corpus-441%20runs-059669" alt="441 runs">
+  <img src="https://img.shields.io/badge/Speedrun-9.09%20min%20(Engine%20v2)-DC2626" alt="9.09 min Engine v2">
+  <img src="https://img.shields.io/badge/Official%20Peak-0.9609-2563EB" alt="0.9609">
+  <img src="https://img.shields.io/badge/fast1024%20Peak-0.9626-059669" alt="0.9626 fast1024">
 </p>
 
 <p align="center">
-  <img src="img/meta_model_results.png" alt="Speedrun progression and full 129,487-clip Pareto frontier" width="100%">
+  <img src="img/meta_model_results.png" alt="Speedrun progression and Pareto frontier" width="100%">
 </p>
 
 ## Official 129,487-Clip Results
 
-All evaluations use deterministic frame-zero rollouts across the full 129,487-clip BONES-SEED compact library (`eval_seed=0`, `num_envs=16384`, `infra_v3_terminal_bin_fix`), trained from scratch on 1× NVIDIA H100 80 GB with pinned `Uni-SuperMimic` (`d78a5e2`). See [RULES.md](RULES.md) and [`main`](https://github.com/MetaCircleAI/supermimic-speedrun/tree/main) for the base rules and reproduction scripts.
+All certified evaluations use deterministic frame-zero rollouts across the full 129,487-clip BONES-SEED compact library (`eval_seed=0`, `num_envs=16384`, `infra_v3_terminal_bin_fix`), trained from scratch on 1× NVIDIA H100 80 GB with pinned `Uni-SuperMimic` (`d78a5e2`). See [RULES.md](RULES.md) and [`main`](https://github.com/MetaCircleAI/supermimic-speedrun/tree/main) for reproduction scripts.
 
 | Method / Tag | Policy & World Model | Iters | Wall Time | Norm Return ↑ | Frame-Weighted ↑ | Failed Clips ↓ |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **CFG07 + Muon** *(Speedrun Record)* | `CFG07` (3-node Joint + `[14, 15]` split head), Muon | 1,325 | **9.72 min** | 0.9383 | — | 657 |
+| **CFG07 + Muon** *(Certified Record)* | `CFG07` (3-node Joint + `[14, 15]` split head), Muon | 1,325 | **9.72 min** | 0.9383 | — | 657 |
 | Joint + Muon | Joint Attention + SwiGLU (`192d / 4h`), Muon | 1,600 | 16.08 min | 0.9393 | 0.9426 | 590 |
 | Joint + Cosine LR | Joint Attention + Cosine LR decay (`cos65`) | 6,000 | 101.71 min | 0.9567 | 0.9557 | 111 |
 | **`qknorm_2L_anat`** (`963f5da5`) | 2L QK-RMSNorm Joint Attn + Anatomical 5-Group + RefSkip | 5,600 | **75.86 min** | **0.9598** | **0.9628** | 143 |
 | **`ev0009x13` + RefSkip + SwiGLU WM** | `ev0009x13` + RefSkip + 3-Block SwiGLU-Res WM (`2048d`) | 16,000 | 164.91 min | **0.9609** | 0.9600 | **84** *(99.935% SR)* |
 
-> **Fast-Proxy Frontier (`fast1024_seed0`, queued for 129,487-clip certification):**
-> `p1_resume_jc_qknorm_2_281be575_s1600` (`qknorm_2L_anat`, `w224/h640`, 3,600 iters) reached **`0.960504`** with **`0` failed clips** on the 1,024-clip subset.
+## New Frontier (`fast1024_seed0`, Official 129,487-Clip Cert Queued)
+
+| Method / Tag | Configuration | Iters | Wall Time | `fast1024` Return ↑ | `fast1024` Failed ↓ | Status |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| **CFG07 + Engine v2** (`v5_ext_cfg07_pure_1325`) | `CFG07` + full-learner CUDA graphs (`545.4 s`, `-6.5%` vs `9.72m`) | 1,325 | **9.09 min** | 0.9380 | 4 / 1,024 | Queued for 129k cert |
+| `qknorm_2L_anat` (`281be575`) | 2L QK-RMSNorm + Anat Readout + RefSkip (`224d / 640ff`) | 3,600 | — | 0.9605 | **0 / 1,024** | Queued for 129k cert |
+| **`qknorm_3L_anat`** (`v3_scale_..._5600`) | 3L QK-RMSNorm + Anat Readout + RefSkip (`192d / 512ff`, `cos60`) | 5,600 | **66.0 min** | **0.9626** | **0 / 1,024** | Queued for 129k cert |
 
 ## Method Highlights
 
-- **Topology Search (`CFG07`, 9.72 min):** Discovered via `policy-cfg` DSL; keeping the compact 3-node Joint Attention backbone while splitting the `[29]` readout into `[14, 15]` cuts speedrun convergence from `1,600` iters (`16.08 min`) to `1,325` iters (`9.72 min`).
-- **Inductive-Bias Architecture (`qknorm_2L_anat`):** Combines 2-layer Joint Attention with per-head QK-RMSNorm, zero-initialized joint-reference skip (`[q_ref_0, q_cur, prev_act]`), and G1 anatomical 5-group readout (`6+6+3+7+7`)—surpassing `0.9598` full-library norm return (`0.9628` frame-weighted) at `5,600` iters (`2.17×` faster wall-clock than `16k`).
-- **Differentiable Physics Proxy (`SwiGLU-Res WM`):** Replacing the MLP world model with RMSNorm + SwiGLU residual blocks (`2048d`, `3072ff`) yields **`0.9609`** norm return and drops full-library failed clips to **`84 / 129,487`** (`99.935%` clip success).
-- **Joint-Context Bayesian Tuner:** Shares context across `441` H100 experiments (multi-horizon `short/mid/long` + `fast1024/full` fidelity + ARD-KRR uncertainty acquisition) to co-tune learning rate, cosine decay horizon, EMA decay, warmup, and architecture width/depth.
-
-## Ongoing: Engine v2 & Cross-Domain Verification
-
-Porting full-learner CUDA-graph replay (policy rollout/grad, critic minibatch loop, capturable `MuonAdam`, pre/post-collect graphs, and sync-free EMA) onto pinned `d78a5e2` alongside compact structured world models—targeting **sub-5-minute** speedruns without changing training mathematics. Summary data: [`results/meta_model_summary.json`](results/meta_model_summary.json).
+- **Topology Search (`CFG07`, 9.72 min certified / 9.09 min `engine_v2`):** Discovered via `policy-cfg` DSL; splitting the `[29]` readout into `[14, 15]` on a compact 3-node Joint Attention backbone cuts speedrun iterations to `1,325`. Full-learner CUDA graphs (`engine_v2`: policy/critic/optimizer graphs, sync-free EMA, async reads) preserve exact math on `CFG07` and cut total wall time to **`545.4 s` (`9.09 min`)**.
+- **Inductive-Bias Scaling (`qknorm_2L_anat` / `qknorm_3L_anat`):** Stacks per-head QK-RMSNorm Joint Attention with zero-initialized reference skips and G1 5-group anatomical heads (`6+6+3+7+7`)—reaching **`0.9598`** official (`0.9628` frame-weighted) in `75.9 min`, and **`0.9626`** (`0` failed) on `fast1024` in `66.0 min`.
+- **Differentiable Physics Proxy & Joint-Context Tuner:** SwiGLU residual world models (`2048d / 3072ff`) reach **`0.9609`** official (`84 / 129,487` failed), while an ARD-KRR cross-experiment tuner shares context across **`482`** H100 runs. Data: [`results/meta_model_summary.json`](results/meta_model_summary.json).

@@ -2,21 +2,23 @@
   "dataset": "BONES-SEED compact (129,487 clips, 47.3M frames)",
   "hardware": "1x NVIDIA H100 SXM 80GB",
   "speedrun_threshold": 0.9363,
-  "corpus_runs": 441,
+  "corpus_runs": 482,
   "speedrun_progression": [
     {
       "name": "MLP + Adam",
       "iters": null,
       "wall_min": 65.0,
       "norm_return": 0.9363,
-      "failed": null
+      "failed": null,
+      "scope": "official_129487"
     },
     {
       "name": "Joint + Adam",
       "iters": 2600,
       "wall_min": 27.57,
       "norm_return": null,
-      "failed": null
+      "failed": null,
+      "scope": "official_129487"
     },
     {
       "name": "Joint + Muon",
@@ -24,14 +26,25 @@
       "wall_min": 16.08,
       "norm_return": 0.939304,
       "frame_weighted": 0.9426,
-      "failed": 590
+      "failed": 590,
+      "scope": "official_129487"
     },
     {
-      "name": "CFG07 + Muon (Ours)",
+      "name": "CFG07 + Muon",
       "iters": 1325,
       "wall_min": 9.72,
       "norm_return": 0.938273,
-      "failed": 657
+      "failed": 657,
+      "scope": "official_129487"
+    },
+    {
+      "name": "CFG07 + Engine v2 (Ours)",
+      "iters": 1325,
+      "wall_min": 9.09,
+      "speedrun_seconds": 545.4,
+      "fast1024_norm_return": 0.938018,
+      "fast1024_failed": 4,
+      "scope": "fast1024_cert_queued"
     }
   ],
   "official_129487_records": [
@@ -81,11 +94,30 @@
       "failed": 84
     }
   ],
-  "fast1024_queued_for_cert": {
-    "tag": "p1_resume_jc_qknorm_2_281be575_s1600",
-    "arch": "qknorm_2L_anat (w224, h640) + RefSkip",
-    "iters": 3600,
-    "fast1024_norm_return": 0.960504,
-    "fast1024_failed": 0
-  }
+  "fast1024_queued_for_cert": [
+    {
+      "tag": "v5_ext_cfg07_pure_1325",
+      "arch": "CFG07 ([14, 15] split readout) + Engine v2",
+      "iters": 1325,
+      "wall_min": 9.09,
+      "speedrun_seconds": 545.4,
+      "fast1024_norm_return": 0.938018,
+      "fast1024_failed": 4
+    },
+    {
+      "tag": "p1_resume_jc_qknorm_2_281be575_s1600",
+      "arch": "qknorm_2L_anat (w224, h640) + RefSkip",
+      "iters": 3600,
+      "fast1024_norm_return": 0.960504,
+      "fast1024_failed": 0
+    },
+    {
+      "tag": "v3_scale_qk3_w192h512_lr14_cos60_5600",
+      "arch": "qknorm_3L_anat (w192, h512) + RefSkip",
+      "iters": 5600,
+      "wall_min": 66.0,
+      "fast1024_norm_return": 0.962623,
+      "fast1024_failed": 0
+    }
+  ]
 }
