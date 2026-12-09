@@ -1,4 +1,10 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+runs/
+train_supermimic.log
 .DS_Store
 ._*

@@ -28,5 +28,5 @@ evaluation keeps every value but keys each clip by the SHA256 of its name. Expor
 portable paths. The file checksums cover the published copies.
 To rerun it: `python tools/run_record.py --record 2026-11-09_joint_adam ...` (see the
 [reproduction instructions](../../README.md#run-the-current-record)). See the
-[upstream license](../../third_party/uni-supermimic/LICENSE) for Uni-SuperMimic code, including the
+[upstream license](../../LICENSES/uni-supermimic/LICENSE) for Uni-SuperMimic code, including the
 modified learner in the snapshot.
