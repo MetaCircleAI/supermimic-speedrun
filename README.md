@@ -27,16 +27,16 @@ All certified evaluations use deterministic frame-zero rollouts across the full 
 | **`qknorm_2L_anat`** (`963f5da5`) | 2L QK-RMSNorm Joint Attn + Anatomical 5-Group + RefSkip | 5,600 | **75.86 min** | **0.9598** | **0.9628** | 143 |
 | **`ev0009x13` + RefSkip + SwiGLU WM** | `ev0009x13` + RefSkip + 3-Block SwiGLU-Res WM (`2048d`) | 16,000 | 164.91 min | **0.9609** | 0.9600 | **84** *(99.935% SR)* |
 
-## New Frontier (`fast1024_seed0`, Official 129,487-Clip Cert Queued)
+## Final Frontier (`fast1024_seed0`, Campaign Settled)
 
 | Method / Tag | Configuration | Iters | Wall Time | `fast1024` Return ↑ | `fast1024` Failed ↓ | Status |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| **CFG07 + Engine v2** (`v5_ext_cfg07_pure_1325`) | `CFG07` + full-learner CUDA graphs (`545.4 s`, `-6.5%` vs `9.72m`) | 1,325 | **9.09 min** | 0.9380 | 4 / 1,024 | Queued for 129k cert |
-| `qknorm_2L_anat` (`281be575`) | 2L QK-RMSNorm + Anat Readout + RefSkip (`224d / 640ff`) | 3,600 | — | 0.9605 | **0 / 1,024** | Queued for 129k cert |
-| **`qknorm_3L_anat`** (`v3_scale_..._5600`) | 3L QK-RMSNorm + Anat Readout + RefSkip (`192d / 512ff`, `cos60`) | 5,600 | **66.0 min** | **0.9626** | **0 / 1,024** | Queued for 129k cert |
+| **CFG07 + Engine v2** (`v5_ext_cfg07_pure_1325`) | `CFG07` + full-learner CUDA graphs (`545.4 s`, `-6.5%` vs `9.72m`) | 1,325 | **9.09 min** | 0.9380 | 4 / 1,024 | Settled (fast1024) |
+| `qknorm_2L_anat` (`281be575`) | 2L QK-RMSNorm + Anat Readout + RefSkip (`224d / 640ff`) | 3,600 | — | 0.9605 | **0 / 1,024** | Settled (fast1024) |
+| **`qknorm_3L_anat`** (`v3_scale_..._5600`) | 3L QK-RMSNorm + Anat Readout + RefSkip (`192d / 512ff`, `cos60`) | 5,600 | **66.0 min** | **0.9626** | **0 / 1,024** | Settled (fast1024) |
 
 ## Method Highlights
 
 - **Topology Search (`CFG07`, 9.72 min certified / 9.09 min `engine_v2`):** Discovered via `policy-cfg` DSL; splitting the `[29]` readout into `[14, 15]` on a compact 3-node Joint Attention backbone cuts speedrun iterations to `1,325`. Full-learner CUDA graphs (`engine_v2`: policy/critic/optimizer graphs, sync-free EMA, async reads) preserve exact math on `CFG07` and cut total wall time to **`545.4 s` (`9.09 min`)**.
 - **Inductive-Bias Scaling (`qknorm_2L_anat` / `qknorm_3L_anat`):** Stacks per-head QK-RMSNorm Joint Attention with zero-initialized reference skips and G1 5-group anatomical heads (`6+6+3+7+7`)—reaching **`0.9598`** official (`0.9628` frame-weighted) in `75.9 min`, and **`0.9626`** (`0` failed) on `fast1024` in `66.0 min`.
-- **Differentiable Physics Proxy & Joint-Context Tuner:** SwiGLU residual world models (`2048d / 3072ff`) reach **`0.9609`** official (`84 / 129,487` failed), while an ARD-KRR cross-experiment tuner shares context across **`482`** H100 runs. Data: [`results/meta_model_summary.json`](results/meta_model_summary.json).
+- **Differentiable Physics Proxy & Joint-Context Tuner:** SwiGLU residual world models (`2048d / 3072ff`) reach **`0.9609`** official (`84 / 129,487` failed), while an ARD-KRR cross-experiment tuner shares context across **`684`** H100 runs. Data: [`results/meta_model_summary.json`](results/meta_model_summary.json).
