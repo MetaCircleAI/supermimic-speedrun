@@ -23,7 +23,7 @@ class SwiGLU(nn.Module):
 
     def forward(self, value):
         normalized = self.norm(value)
-        return value + self.down(functional.silu(self.gate(normalized) * self.value(normalized)))
+        return value + self.down(functional.silu(self.gate(normalized)) * self.value(normalized))
 
 
 class JointAttention(nn.Module):

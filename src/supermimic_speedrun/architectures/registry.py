@@ -25,5 +25,5 @@ def register_speedrun_architectures():
     if "cfg07" not in POLICY_ARCHITECTURES:
         register_architecture(
             "cfg07",
-            PolicyArchitecture(version=1, algo_fields={}, build=build_cfg07),
+            PolicyArchitecture(version=2, algo_fields={}, build=build_cfg07),
         )

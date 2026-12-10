@@ -5,7 +5,7 @@
   "model_spec": {
     "policy": {
       "name": "cfg07",
-      "version": 1,
+      "version": 2,
       "config": {
         "dim": 192,
         "heads": 4,

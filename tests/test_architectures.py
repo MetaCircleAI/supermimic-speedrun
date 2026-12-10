@@ -7,10 +7,12 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
+from torch.nn import functional
 from unisupermimic import FloatingBaseCodec, SuperMimicConfig
 from unisupermimic_g1.architectures import actor_factory_for_spec, model_spec_from_checkpoint
 
 from supermimic_speedrun.architectures import register_speedrun_architectures
+from supermimic_speedrun.architectures.cfg07 import SwiGLU
 from supermimic_speedrun.cli import parse_overrides
 from supermimic_speedrun.runtime import Campaign, load_recipe
 from supermimic_speedrun.training.pipeline import run_pipeline
@@ -18,12 +20,21 @@ from supermimic_speedrun.training.pipeline import run_pipeline
 
 def mdp():
     return SimpleNamespace(
-        obs_dim=99,
+        obs_dim=93,
         goal_dim=730,
         goal_frames=10,
         history_length=10,
         codec=FloatingBaseCodec(29),
     )
+
+
+def test_swiglu_activates_the_gate_before_multiplying_the_value():
+    torch.manual_seed(0)
+    block = SwiGLU(8, 16)
+    value = torch.randn(3, 5, 8)
+    normalized = block.norm(value)
+    expected = value + block.down(functional.silu(block.gate(normalized)) * block.value(normalized))
+    torch.testing.assert_close(block(value), expected)
 
 
 def test_cfg07_constructs_trains_and_rebuilds_through_upstream_registry():
@@ -34,11 +45,11 @@ def test_cfg07_constructs_trains_and_rebuilds_through_upstream_registry():
     config = SuperMimicConfig(amp="none")
     actor = actor_factory_for_spec(spec)(mdp(), config)
     assert len(actor.muon_parameters()) == 16
-    action = actor(torch.randn(2, 10, 99), torch.randn(2, 730))
+    action = actor(torch.randn(2, 10, 93), torch.randn(2, 730))
     assert action.shape == (2, 29)
     rebuilt = actor_factory_for_spec(spec)(mdp(), config)
     rebuilt.load_state_dict(actor.state_dict(), strict=True)
-    assert rebuilt(torch.randn(2, 10, 99), torch.randn(2, 730)).shape == (2, 29)
+    assert rebuilt(torch.randn(2, 10, 93), torch.randn(2, 730)).shape == (2, 29)
     assert model_spec_from_checkpoint({"format": 2, "model_spec": spec}) == spec
 
 
