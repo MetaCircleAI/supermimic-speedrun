@@ -52,4 +52,4 @@ compiler caches from earlier runs of the same code on the same hardware.
 To rerun it: `python tools/run_record.py --record 2026-11-26_joint_muon ...` (see the
 [reproduction instructions](../../README.md#run-the-current-record)). Uni-SuperMimic code,
 including the modified learner in the snapshot, is under its
-[upstream license](../../third_party/uni-supermimic/LICENSE).
+[upstream license](../../LICENSES/uni-supermimic/LICENSE).

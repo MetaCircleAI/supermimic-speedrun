@@ -1,5 +1,7 @@
 # SuperMimic Speedrun
 
+Languages: English | [简体中文](README_zh.md)
+
 How fast can one H100 train a humanoid to track 129,487 human motions?
 
 **Current record: 9.72 minutes.** The single-H100 training curve of the
@@ -17,9 +19,11 @@ Joint policy used in the records (from our [blog post](https://metacircleai.gith
 
 ## Rules
 
-- One H100 80 GB. Task, simulator, reward and evaluator are fixed by
-  [Uni-SuperMimic `d78a5e2`](https://github.com/Motphys/Uni-SuperMimic/tree/d78a5e2bc26ee26c3a94ae10418b7fb9018836ee);
+- One H100 80 GB. New runs use PyPI `unisupermimic==0.2.0` and `unisupermimic-g1==0.2.0` from the
+  [Uni-SuperMimic `v0.2.0` release](https://github.com/Motphys/Uni-SuperMimic/releases/tag/v0.2.0);
   the motion library is the 129,487-clip BONES-SEED compact library it builds. Seeds are 1.
+  Published records below remain evidence of the earlier pinned stack; exact bit-for-bit
+  reproduction is no longer the goal of the current training recipe.
 - Everything about training is open: policy and world-model architecture, optimizer, schedule,
   sampling, precision, kernels. Train from scratch, with no external data or pretrained weights.
 - The clock runs from the first simulator step of the replay prefill until the final checkpoint is
@@ -27,7 +31,7 @@ Joint policy used in the records (from our [blog post](https://metacircleai.gith
 - Fix the training length before launch. Only the final checkpoint counts; it is evaluated once on
   all 129,487 clips and must score above 0.9363.
 
-Details are in [RULES.md](RULES.md).
+Details and coding-agent guidance are in [AGENTS.md](AGENTS.md).
 
 ## Record history
 
@@ -51,56 +55,68 @@ run, read from the upstream learner clock.
 The Joint policy turns the 10 reference frames and the 10 history frames into 20 tokens, runs one
 joint attention over them with separate projections for each group, refines each group with its
 own SwiGLU, and reads the action out of all tokens. It has 1.67 M parameters versus 9.12 M.
-Code: [`train/runtime/policy_dag.py`](train/runtime/policy_dag.py), spec:
-[`train/candidate_spec.json`](train/candidate_spec.json).
+Historical code: [`records/2026-12-08_cfg07_muon/snapshot/code/runtime/policy_dag.py`](records/2026-12-08_cfg07_muon/snapshot/code/runtime/policy_dag.py).
+The default recipe uses upstream `JointTokenPolicy` directly. This repository also owns a
+first-class downstream CFG07 implementation in `src/supermimic_speedrun/architectures/cfg07.py`:
+it keeps the joint backbone and split `[14, 15]` readout, declares 16 Muon matrices, and registers
+through USM-G1 for training, checkpoint resume and evaluation. Its recipe is
+[`src/supermimic_speedrun/recipes/cfg07.json`](src/supermimic_speedrun/recipes/cfg07.json).
+New candidates follow the same path: add an architecture and builder, register it once, and add a
+recipe containing `model_spec` and training overrides; no learner or evaluator changes are needed.
 
 **Engineering shared by all rows.** Every row uses Uni-SuperMimic's BF16, `torch.compile`, fused
 rotations and Adam, and its no-sync training loop, plus two changes of ours that leave the training
 math unchanged: the world-model update runs as one captured CUDA graph, and finiteness checks and
-telemetry are grouped so the GPU waits on the host far less often ([`train/engine/`](train/engine/)).
-The two records also keep reset states off a clip's last frame, where no transition exists
-([`train/runtime/boundary_fix.py`](train/runtime/boundary_fix.py)).
+telemetry are grouped so the GPU waits on the host far less often. The two records also keep reset
+states off a clip's last frame, where no transition exists. Uni-SuperMimic 0.2.0 has absorbed and
+extended these ideas with graphs for every learner update, optimizer and collect phase, device-side
+statistics and asynchronous metric reads; the current recipe enables those upstream paths directly.
 
-## Run the current record
+## Run the current recipe
 
 You need Linux, one H100 80 GB, Python 3.12 and the
 [BONES-SEED dataset](https://huggingface.co/datasets/bones-studio/seed), which requires accepting
 its license.
 
+Install [uv](https://docs.astral.sh/uv/), then run:
+
 ```sh
 git clone https://github.com/MetaCircleAI/supermimic-speedrun.git
-git clone https://github.com/Motphys/Uni-SuperMimic.git
-git -C Uni-SuperMimic checkout d78a5e2bc26ee26c3a94ae10418b7fb9018836ee
-
-# Environment with the package versions used for the records
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r supermimic-speedrun/requirements.h100.txt --extra-index-url https://download.pytorch.org/whl/cu126
-pip install --no-deps -e Uni-SuperMimic
-
-# Robot assets and the BONES-SEED library (writes data/library/bones_seed_compact.pt)
-cd Uni-SuperMimic
-python tools/prepare_supermimic_assets.py --robot-only
-unisupermimic-boneseed all --workers 16
-cd ..
-
-# Train the code in train/ and evaluate the final checkpoint
 cd supermimic-speedrun
-./run.sh ../Uni-SuperMimic ../Uni-SuperMimic/data/library/bones_seed_compact.pt runs/try1
+uv sync
+
+# Robot assets (inside uv's environment) and BONES-SEED (under ./data/)
+uv run supermimic-speedrun-assets
+uv run unisupermimic-boneseed all --workers 16
+
+# Default: upstream Joint Attention, 4,000 iterations
+uv run supermimic-speedrun \
+  --motion data/library/bones_seed_compact.pt \
+  --output runs/joint-try1
+
+# Downstream CFG07: split [14, 15] readout, 1,325 iterations
+uv run supermimic-speedrun \
+  --recipe cfg07 \
+  --motion data/library/bones_seed_compact.pt \
+  --output runs/cfg07-try1
+
+# Development: no full-library evaluation, optional budget and Hydra overrides
+uv run supermimic-speedrun \
+  --recipe cfg07 --iterations 8 --eval none \
+  --override algo.lr=0.001 --override algo.compile=false \
+  --motion data/library/bones_seed_compact.pt \
+  --output runs/cfg07-dev
 ```
 
-`run.sh` checks the revision and the library hash
-(`5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a`), trains for the iterations in
-[`train/recipe.json`](train/recipe.json), then evaluates the final checkpoint on the full library.
-Results land in `runs/try1/runs/<run>/`: `training_complete.json` holds the timer and `RECORD.json`
-the score. Set `TORCHINDUCTOR_CACHE_DIR` to reuse a compiler cache.
-
-To rerun a frozen record exactly, after it checks the record's source hashes:
-
-```sh
-python tools/run_record.py --record 2026-11-26_joint_muon \
-    --source ../Uni-SuperMimic --motion ../Uni-SuperMimic/data/library/bones_seed_compact.pt \
-    --output runs/repro --gpu 0
-```
+`pyproject.toml` pins both `unisupermimic==0.2.0` and `unisupermimic-g1[mjwarp]==0.2.0`
+from PyPI and selects the CUDA 12.6 PyTorch index; `uv.lock` resolves the complete environment.
+No source checkout, archive URL or vendored upstream code is needed.
+The CLI verifies both installed distributions and the motion-library hash
+(`5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a`), trains for the 4,000 iterations in
+[`src/supermimic_speedrun/recipes/joint_attention.json`](src/supermimic_speedrun/recipes/joint_attention.json),
+then evaluates the final checkpoint on the full library. Results land in `runs/try1/runs/<run>/`:
+`training_complete.json` holds the timer and `RECORD.json` the score. Set `TORCHINDUCTOR_CACHE_DIR`
+to reuse a compiler cache.
 
 ## Submit a record
 
@@ -108,16 +124,21 @@ Open a pull request that adds `records/<date>_<name>/` with a README describing 
 code and command, the training log, `training_complete.json`, the final checkpoint with its
 SHA256, and the evaluation summary and per-clip results. Before publishing per-clip results, run
 `python3 tools/hash_clip_names.py <file>`: the BONES-SEED license keeps clip names confidential, so
-published results key each clip by the SHA256 of its name. Update `train/` if the new record
-should become the starting point. See [RULES.md](RULES.md#submission-and-review).
+published results key each clip by the SHA256 of its name. Update the packaged recipe and harness
+under `src/supermimic_speedrun/` if the new record should become the starting point. See
+[AGENTS.md](AGENTS.md#submission-and-review).
 
 ## Verify the published records
 
 ```sh
-python3 tools/verify_records.py          # timers, seeds, scope and scores of each record
-python3 tools/verify_records.py --full   # also file hashes and every per-clip result (needs jq)
-python3 tools/run_record.py --verify     # published record sources against their hashes
+uv run python tools/verify_records.py          # timers, seeds, scope and scores
+uv run python tools/verify_records.py --full   # also weights and per-clip results (needs jq)
+uv run python tools/verify_record_sources.py   # immutable historical source archives
 ```
+
+For development, use `uv run pytest`, `uv run ruff check .`, and `uv build`. Development runs may
+use `--eval none`; record runs keep the default full-library evaluation and freeze the selected
+recipe, architecture spec, code identity and iteration budget before launch.
 
 The evaluator averages float32 scores on the GPU; the local check sums the per-clip scores in
 double precision and accepts a difference of up to 0.000001.
@@ -125,10 +146,13 @@ double precision and accepts a difference of up to 0.000001.
 ## Repository layout
 
 ```
-train/          current record's code and recipe; run.sh trains it
-records/        one folder per record: README, RECORD.json, frozen code, logs, checkpoint, results
-tools/          launcher, verification and clip-name hashing
-third_party/    Uni-SuperMimic license and notices
+src/supermimic_speedrun/  downstream architectures, recipes, training, evaluation and orchestration
+tests/                    current-package and historical-identity regression tests
+docs/                     training architecture
+records/                  historical records: README, frozen code, checkpoints and results
+tools/                    record verification and clip-name hashing
+pyproject.toml, uv.lock   uv project and resolved dependencies
+LICENSES/                 license notices for the historical record snapshots
 ```
 
 ## Data and license
@@ -137,7 +161,7 @@ Training data includes Motion Data by Bones Studio ([bones.studio](https://bones
 Use of the underlying dataset is subject to the BONES Motion Capture Dataset License Agreement.
 This repository contains no motion data.
 
-The repository is released under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). Code
-adapted from Uni-SuperMimic, including the modified learner `engine/learner_optimized.py` (its
-changes are listed in `learner_optimized.build.json`), is also under the Apache License 2.0; its
-license and notices are in [third_party/uni-supermimic/](third_party/uni-supermimic/).
+The repository is released under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). The
+current training code calls the installed Uni-SuperMimic packages and contains no vendored copy.
+Historical snapshots include adapted upstream code; their license and notices are preserved in
+[LICENSES/uni-supermimic/](LICENSES/uni-supermimic/).

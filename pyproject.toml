@@ -1,0 +1,59 @@
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "supermimic_speedrun"
+
+[project]
+name = "supermimic-speedrun"
+version = "0.1.0"
+description = "Single-H100 SuperMimic speedrun harness built on UniSuperMimic"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "MetaCircle AI" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "unisupermimic==0.2.0",
+    "unisupermimic-g1[mjwarp]==0.2.0",
+    "torch==2.9.1",
+]
+
+[project.scripts]
+supermimic-speedrun = "supermimic_speedrun.cli:main"
+supermimic-speedrun-assets = "supermimic_speedrun.assets:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.sources]
+unisupermimic = { index = "pypi" }
+unisupermimic-g1 = { index = "pypi" }
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["records"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501", "N806", "E402", "N801"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short"

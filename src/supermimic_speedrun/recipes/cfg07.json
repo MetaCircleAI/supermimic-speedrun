@@ -1,0 +1,33 @@
+{
+  "profile": "speedrun_cfg07_unisupermimic_0_2_0",
+  "config_name": "joint_attention",
+  "iterations": 1325,
+  "model_spec": {
+    "policy": {
+      "name": "cfg07",
+      "version": 2,
+      "config": {
+        "dim": 192,
+        "heads": 4,
+        "ff_dim": 512,
+        "readout": [14, 15]
+      }
+    }
+  },
+  "overrides": {
+    "algo.lr": 0.001469693845669907,
+    "algo.lr_decay_iters": 250000,
+    "algo.wm_hidden": [2048, 2048, 2048],
+    "algo.wm_batches": 10,
+    "algo.pi_batch": 4096,
+    "+algo.warmup_steps": 64,
+    "+algo.action_noise_std": 0.1,
+    "algo.log_every": 25,
+    "env.commands.motion.wm_structured": false,
+    "algo.pi_ema": 0.98,
+    "+algo.wm_only_iterations": 80,
+    "algo.ckpt_every": 2000,
+    "algo.pi_opt": "muon",
+    "algo.wm_opt": "muon"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "profile": "speedrun_unisupermimic_0_1_4_joint",
+  "iterations": 4000,
+  "overrides": {
+    "algo.joint_ff_dim": 384,
+    "algo.lr": 0.00105,
+    "algo.pi_ema": 0.995,
+    "algo.pi_opt": "muon",
+    "algo.wm_opt": "muon"
+  }
+}
