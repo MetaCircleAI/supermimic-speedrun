@@ -1,0 +1,91 @@
+{
+  "campaign": "bones-public-rsi-v1",
+  "status": "confirmed",
+  "date_confirmed": "2026-12-02",
+  "scope_note": "Blind code-level cross-block RSI baseline comparison under matched 8,000-iteration Adam training on the full 129,487-clip BONES-SEED compact library. Not an H100 speedrun timing record and not directly comparable to Muon / Engine v2 / SwiGLU-WM records in README.md.",
+  "champion": {
+    "program_id": "3ea352d853e0d4a1e5e19fe09e7f6db8d6bac258e06ea4316e8051a1a4705253",
+    "generation": 5,
+    "source_lineage": "xmimic",
+    "parent_id": "da52187c50f305507d287c30ccb9e7b0896e15623450385e1f4dbabeafaa10e4",
+    "params": 5378365,
+    "attention_layers": 0,
+    "architecture_summary": "ELU goal encoder mlp(730->512->256->32) + soft-saturated bottleneck 0.6*tanh(z)+0.4*z + concat(history.flatten(1)) -> 4-layer Linear+LayerNorm+GELU trunk (1022->2048->1024->512->256->29) + ref_action skip",
+    "final_mutation": {
+      "site": "cross_block",
+      "origin": "automatic public branch match",
+      "donor_source": "uni",
+      "donor_id": "cd4a45ebb183c2a2c8c812f836bda6fb4345af3773e1ba110dd4152679eb5913",
+      "description": "Transplant compact ELU goal encoder mlp(730, (512, 256), 32) and 0.6*tanh(z)+0.4*z bottleneck into xmimic LayerNorm-GELU residual trunk"
+    }
+  },
+  "dataset": {
+    "name": "BONES-SEED compact",
+    "hf_revision": "2f59b2077b9da34dd4e43618e705c7cb962c9a66",
+    "raw_archive_bytes": 23499973647,
+    "raw_archive_sha256": "52580ea8bced72ea9e2ff1e7b68f01c51c7f1099581e9a46b7c87e1dec106d8a",
+    "compact_tensor_data_sha256": "a5d98eae5332bba74aff74a9fab0726638b33346e829636083e529857cebbf9e",
+    "clips": 129487,
+    "frames": 47343979,
+    "dtype": "torch.float16",
+    "clip_order_matches_archived_reference": true,
+    "raw_clip_names_included": false
+  },
+  "training_protocol": {
+    "upstream_commit": "d78a5e2bc26ee26c3a94ae10418b7fb9018836ee",
+    "num_envs": 4096,
+    "optimizer": "Adam (original world/critic schedule; actor LR grid during search)",
+    "confirmation_iterations": 8000,
+    "confirmation_sim_steps": 82182144,
+    "confirmation_lr": 0.0012,
+    "confirmation_noise": 0.1,
+    "confirmation_seeds": [517, 529, 543],
+    "joint_code_exposed_to_proposer": false,
+    "panels": {
+      "screen_clips": 512,
+      "screen_panel_hash": "568ffb05baa60aa219751d5af4981463eecab1b53566ef9e45ac6516d8cab2d6",
+      "confirm_clips": 2048,
+      "confirm_panel_hash": "92c1098d976f6b2cb6dff011dbd5133dd0dbe761e80470bb66d5d0ddd6960fad",
+      "full_clips": 129487
+    }
+  },
+  "selection_checkpoints": {
+    "iter_4000_screen_512_seed1": 0.9480488300323486,
+    "delta_vs_joint_4k_screen_seed1": 8.982419967651367e-05,
+    "delta_vs_joint_8k_screen_seed1": 0.0033265352249145508
+  },
+  "confirmation_8k_results": [
+    {
+      "seed": 517,
+      "rsi_3ea352d8": {"confirm_2048": 0.9544690847396851, "full_129487": 0.9560916423797607},
+      "matched_joint": {"confirm_2048": 0.9521417617797852, "full_129487": 0.9542821049690247},
+      "public_start_bc39dd3d": {"confirm_2048": 0.9022648334503174, "full_129487": 0.9049030542373657},
+      "delta_vs_joint": {"confirm_2048": 0.0023273229598999023, "full_129487": 0.001809537410736084},
+      "delta_vs_public_start": {"confirm_2048": 0.052204251289367676, "full_129487": 0.05118858814239502}
+    },
+    {
+      "seed": 529,
+      "rsi_3ea352d8": {"confirm_2048": 0.9548075795173645, "full_129487": 0.9557501077651978},
+      "matched_joint": {"confirm_2048": 0.9511213898658752, "full_129487": 0.952575147151947},
+      "public_start_bc39dd3d": {"confirm_2048": 0.9013864994049072, "full_129487": 0.904019832611084},
+      "delta_vs_joint": {"confirm_2048": 0.003686189651489258, "full_129487": 0.0031749606132507324},
+      "delta_vs_public_start": {"confirm_2048": 0.053421080112457275, "full_129487": 0.051729798316955566}
+    },
+    {
+      "seed": 543,
+      "rsi_3ea352d8": {"confirm_2048": 0.9540468454360962, "full_129487": 0.9557356238365173},
+      "matched_joint": {"confirm_2048": 0.9515554904937744, "full_129487": 0.9527390003204346},
+      "public_start_bc39dd3d": {"confirm_2048": 0.9037992358207703, "full_129487": 0.9059264063835144},
+      "delta_vs_joint": {"confirm_2048": 0.0024913549423217773, "full_129487": 0.0029966235160827637},
+      "delta_vs_public_start": {"confirm_2048": 0.05024760961532593, "full_129487": 0.04980921745300293}
+    }
+  ],
+  "aggregate_means": {
+    "rsi_3ea352d8": {"confirm_2048": 0.9544411698977153, "full_129487": 0.9558591246604919},
+    "matched_joint": {"confirm_2048": 0.9516062140464783, "full_129487": 0.9531987508138021},
+    "public_start_bc39dd3d": {"confirm_2048": 0.9024835228919983, "full_129487": 0.9049497644106547},
+    "mean_delta_vs_joint": {"confirm_2048": 0.002834955851236979, "full_129487": 0.0026603738466898602},
+    "mean_delta_vs_public_start": {"confirm_2048": 0.05195764700571696, "full_129487": 0.05090936024983726},
+    "wins_vs_joint": "3/3"
+  }
+}
