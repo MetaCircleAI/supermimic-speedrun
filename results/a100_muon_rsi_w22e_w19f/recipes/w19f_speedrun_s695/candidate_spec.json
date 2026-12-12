@@ -1,0 +1,26 @@
+{
+  "candidate_id": "mlp-rsi-v19:w19f_speedrun_wmb8_ce4_s695:df9e002378728a54",
+  "cfg_live_sha256": "8fe2875b795c02fa779ea8601b1535ff389581bfc4d09b423800e7109d80275b",
+  "kind": "mlp_rsi_v19",
+  "policy_export_sha256": "8976e5ef18b94b89f94faf67f5e35a29ee8e2513743aa73a6051a9900f47c2f2",
+  "setting": {
+    "kind": "mlp_residual_policy",
+    "model": {
+      "variant": "w19f_speedrun_wmb8_ce4_s695",
+      "goal_dims": [
+        730,
+        512,
+        256,
+        64
+      ],
+      "trunk_kind": "swiglu_res",
+      "trunk_in": 1054,
+      "trunk_width": 640,
+      "trunk_ff": 1280,
+      "trunk_blocks": 2,
+      "heads_kind": "anat5_fused",
+      "head_branch_dim": 192,
+      "head_init_scale": 0.01
+    }
+  }
+}

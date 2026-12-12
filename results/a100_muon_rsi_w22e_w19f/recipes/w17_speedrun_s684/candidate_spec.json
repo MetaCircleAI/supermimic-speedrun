@@ -1,0 +1,26 @@
+{
+  "candidate_id": "mlp-rsi-v17:w17_speedrun_z64_s684:122602e96e0d8db6",
+  "cfg_live_sha256": "8fe2875b795c02fa779ea8601b1535ff389581bfc4d09b423800e7109d80275b",
+  "kind": "mlp_rsi_v17",
+  "policy_export_sha256": "6bd7a7edb739188665780e7eabf85385fcf1f901546cd49514f5fe427a568a7f",
+  "setting": {
+    "kind": "mlp_residual_policy",
+    "model": {
+      "variant": "w17_speedrun_z64_s684",
+      "goal_dims": [
+        730,
+        512,
+        256,
+        64
+      ],
+      "trunk_kind": "swiglu_res",
+      "trunk_in": 1054,
+      "trunk_width": 640,
+      "trunk_ff": 1280,
+      "trunk_blocks": 2,
+      "heads_kind": "anat5_fused",
+      "head_branch_dim": 192,
+      "head_init_scale": 0.01
+    }
+  }
+}

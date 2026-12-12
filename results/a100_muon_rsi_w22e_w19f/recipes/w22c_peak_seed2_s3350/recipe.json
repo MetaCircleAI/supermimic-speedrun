@@ -1,0 +1,22 @@
+{
+  "profile": "speedrun_train",
+  "iterations": 3350,
+  "overrides": {
+    "algo.pi_opt": "muon",
+    "algo.wm_opt": "muon",
+    "algo.wm_structured": true,
+    "algo.critic_hidden": [
+      512,
+      256,
+      128
+    ],
+    "algo.action_noise": 0.068,
+    "algo.ckpt_every": 3500,
+    "algo.seed": 2,
+    "env.seed": 2,
+    "algo.lr": 0.00175,
+    "algo.lr_decay_iters": 3450,
+    "algo.pi_ema": 0.988,
+    "algo.wm_only_iters": 75
+  }
+}
