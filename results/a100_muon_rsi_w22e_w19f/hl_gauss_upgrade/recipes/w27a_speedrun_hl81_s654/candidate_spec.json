@@ -1,0 +1,40 @@
+{
+  "candidate_id": "mlp_rsi_v27:w27a_speedrun_hlgauss81c_wmb8_ce4_s654:dcaa8bc07e3cd0c2",
+  "cfg_live_sha256": "f1b1fe5f152e602f41c9eb8e8a60bd16205e7e678e1deb02ef569a0f09d2ee9a",
+  "kind": "mlp_rsi_v27",
+  "policy_export_sha256": "484c066e053083279d7d5fc09404ba72c3926d85adafe7c30a25d0308d6cb2d0",
+  "setting": {
+    "kind": "mlp_residual_policy",
+    "model": {
+      "variant": "w27a_speedrun_hlgauss81c_wmb8_ce4_s654",
+      "goal_dims": [
+        730,
+        512,
+        256,
+        64
+      ],
+      "trunk_kind": "swiglu_res",
+      "trunk_in": 1054,
+      "trunk_width": 640,
+      "trunk_ff": 1280,
+      "trunk_blocks": 2,
+      "heads_kind": "anat5_fused",
+      "head_branch_dim": 192,
+      "head_init_scale": 0.01
+    },
+    "critic": {
+      "kind": "mlp",
+      "hidden": [
+        512,
+        256,
+        128
+      ],
+      "hl_gauss": {
+        "num_bins": 81,
+        "v_min": -10.0,
+        "v_max": 10.0,
+        "sigma_ratio": 0.75
+      }
+    }
+  }
+}

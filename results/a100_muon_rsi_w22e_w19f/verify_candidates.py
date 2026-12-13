@@ -1,7 +1,8 @@
-"""Standalone CPU verification for A100 Muon RSI candidate recipes (w22e / w22c / w19f / w17_s684)."""
+"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE & Waves 23-33 HL-Gauss v2)."""
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -11,10 +12,14 @@ import torch
 from torch import nn
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
 
-import cfg_live  # noqa: E402
-import policy_export  # noqa: E402
+
+def _load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 class _DummyRunningNorm(nn.Module):
@@ -28,32 +33,31 @@ class _DummyRunningNorm(nn.Module):
         return (x - self.mean) / torch.sqrt(self.var + 0.01**2)
 
 
-EXPECTED_MUON = {
-    "w22e_peak_s3400": (26, 9_964_288),
-    "w22c_peak_seed2_s3350": (26, 9_964_288),
-    "w19f_speedrun_s695": (14, 6_351_616),
-    "w17_speedrun_s684": (14, 6_351_616),
-}
+def _check_suite(root: Path, pe_path: Path, cl_path: Path, expected: dict[str, tuple[int, int, bool]], verify_sha_of: str) -> None:
+    pe_sha = hashlib.sha256(pe_path.read_bytes()).hexdigest()
+    cl_sha = hashlib.sha256(cl_path.read_bytes()).hexdigest()
+    ref_spec = json.loads((root / "recipes" / verify_sha_of / "candidate_spec.json").read_text())
+    assert pe_sha == ref_spec["policy_export_sha256"], f"{verify_sha_of}: policy_export.py SHA-256 mismatch"
+    assert cl_sha == ref_spec["cfg_live_sha256"], f"{verify_sha_of}: cfg_live.py SHA-256 mismatch"
 
-
-def main() -> None:
-    pe_sha = hashlib.sha256((HERE / "policy_export.py").read_bytes()).hexdigest()
-    cl_sha = hashlib.sha256((HERE / "cfg_live.py").read_bytes()).hexdigest()
-
-    w22e_spec = json.loads((HERE / "recipes/w22e_peak_s3400/candidate_spec.json").read_text())
-    assert pe_sha == w22e_spec["policy_export_sha256"], "policy_export.py SHA-256 mismatch"
-    assert cl_sha == w22e_spec["cfg_live_sha256"], "cfg_live.py SHA-256 mismatch"
-
+    pe_mod = _load_module(f"pe_{root.name}", pe_path)
+    cl_mod = _load_module(f"cl_{root.name}", cl_path)
     dummy_networks = SimpleNamespace(RunningNorm=_DummyRunningNorm, AMP_DTYPE=None)
+
     torch.manual_seed(0)
     obs_hist = torch.randn(4, 10, 99)
     goal = torch.randn(4, 730)
 
-    for name, (exp_tensors, exp_params) in EXPECTED_MUON.items():
-        spec = json.loads((HERE / "recipes" / name / "candidate_spec.json").read_text())
-        core = SimpleNamespace(TokenPolicy=policy_export.TokenPolicy, SETTING=spec["setting"])
-        live = cfg_live.build_live(core, dummy_networks, muon=True)
-        m_names = cfg_live.muon_names(live)
+    for name, (exp_tensors, exp_params, has_aux) in expected.items():
+        spec = json.loads((root / "recipes" / name / "candidate_spec.json").read_text())
+        core_ns = {
+            "SETTING": spec["setting"],
+            "TokenPolicy": getattr(pe_mod, "TokenPolicy", None),
+            "EmbodiedChunkPolicy": getattr(pe_mod, "EmbodiedChunkPolicy", None),
+        }
+        core = SimpleNamespace(**core_ns)
+        live = cl_mod.build_live(core, dummy_networks, muon=True)
+        m_names = cl_mod.muon_names(live)
         m_params = sum(p.numel() for n, p in live.named_parameters() if n in m_names)
         assert len(m_names) == exp_tensors, f"{name}: expected {exp_tensors} muon tensors, got {len(m_names)}"
         assert m_params == exp_params, f"{name}: expected {exp_params} muon params, got {m_params}"
@@ -62,17 +66,48 @@ def main() -> None:
         assert out.shape == (4, 29), f"{name}: unexpected shape {tuple(out.shape)}"
         assert torch.isfinite(out).all(), f"{name}: non-finite output"
         loss = out.square().mean()
+        if has_aux:
+            aux = live.forward_aux_chunk(obs_hist, goal)
+            assert aux.shape == (4, 3, 29), f"{name}: unexpected aux_chunk shape {tuple(aux.shape)}"
+            assert torch.isfinite(aux).all(), f"{name}: non-finite aux_chunk"
+            loss = loss + 0.08 * aux.square().mean()
         loss.backward()
-        grad_ok = all(p.grad is None or torch.isfinite(p.grad).all() for p in live.parameters())
-        assert grad_ok, f"{name}: non-finite gradients"
-
+        assert all(p.grad is None or torch.isfinite(p.grad).all() for p in live.parameters()), f"{name}: non-finite grad"
         total_params = sum(p.numel() for p in live.parameters())
-        print(f"PASS {name}: total_params={total_params:,} pi_muon=({len(m_names)} tensors, {m_params:,} params) out={tuple(out.shape)}")
+        print(f"PASS {name}: total_params={total_params:,} pi_muon=({len(m_names)}, {m_params:,}) aux={has_aux}")
+
+
+def main() -> None:
+    _check_suite(
+        HERE,
+        HERE / "policy_export.py",
+        HERE / "cfg_live.py",
+        {
+            "w22e_peak_s3400": (26, 9_964_288, False),
+            "w22c_peak_seed2_s3350": (26, 9_964_288, False),
+            "w19f_speedrun_s695": (14, 6_351_616, False),
+            "w17_speedrun_s684": (14, 6_351_616, False),
+        },
+        verify_sha_of="w22e_peak_s3400",
+    )
+    hl = HERE / "hl_gauss_upgrade"
+    _check_suite(
+        hl,
+        hl / "policy_export.py",
+        hl / "cfg_live.py",
+        {
+            "w33c_peak_hl121_aux4_s5000": (26, 9_964_288, True),
+            "w32c_peak_hl151_aux4_s4400": (26, 9_964_288, True),
+            "w27a_speedrun_hl81_s654": (14, 6_351_616, False),
+            "w26a_speedrun_hl81_s674": (14, 6_351_616, False),
+        },
+        verify_sha_of="w33c_peak_hl121_aux4_s5000",
+    )
 
     summary = json.loads((HERE / "outcome_summary.json").read_text())
     assert summary["dataset_verification"]["n_clips"] == 129487
     assert summary["dataset_verification"]["raw_clip_names_included"] is False
-    print(f"ALL CHECKS PASSED ({summary['campaign_totals']['waves']} waves, {summary['campaign_totals']['total_records']} records)")
+    print(f"ALL 8 CANDIDATE RECIPES PASSED ({summary['campaign_totals']['waves']} waves, {summary['campaign_totals']['total_records']} records)")
 
 
 if __name__ == "__main__":
