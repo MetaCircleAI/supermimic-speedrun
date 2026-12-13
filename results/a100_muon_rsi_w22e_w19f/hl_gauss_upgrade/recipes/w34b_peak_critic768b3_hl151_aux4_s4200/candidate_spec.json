@@ -1,0 +1,52 @@
+{
+  "candidate_id": "mlp_rsi_v34:w34b_w10e_critic768b3_hl151r85_aux4_n0078_ema990_s4200:3bb1b08d7a7baf43",
+  "cfg_live_sha256": "f1b1fe5f152e602f41c9eb8e8a60bd16205e7e678e1deb02ef569a0f09d2ee9a",
+  "kind": "mlp_rsi_v34",
+  "policy_export_sha256": "f71408c9213c6daba2b672ab73b81c68e70a4deaf7fad919f59f862b906d5e87",
+  "setting": {
+    "kind": "mlp_residual_policy",
+    "model": {
+      "variant": "w34b_w10e_critic768b3_hl151r85_aux4_n0078_ema990_s4200",
+      "goal_dims": [
+        730,
+        512,
+        256,
+        64
+      ],
+      "joint_ctx": {
+        "d": 128,
+        "heads": 4,
+        "layers": 1,
+        "out_dim": 256
+      },
+      "trunk_kind": "swiglu_res",
+      "trunk_in": 1310,
+      "trunk_width": 640,
+      "trunk_ff": 1280,
+      "trunk_blocks": 3,
+      "heads_kind": "anat5_fused",
+      "head_branch_dim": 256,
+      "head_init_scale": 0.01,
+      "aux_chunk_k": 4,
+      "aux_chunk_weight": 0.08
+    },
+    "world_model": {
+      "kind": "swiglu_res",
+      "d": 2048,
+      "ff": 2560,
+      "blocks": 2
+    },
+    "critic": {
+      "kind": "swiglu_res",
+      "d": 768,
+      "ff": 1536,
+      "blocks": 3,
+      "hl_gauss": {
+        "num_bins": 151,
+        "v_min": -8.5,
+        "v_max": 8.5,
+        "sigma_ratio": 0.75
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE & Waves 23-33 HL-Gauss v2)."""
+"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE & Waves 23-40 HL-Gauss v2/v3)."""
 from __future__ import annotations
 
 import hashlib
@@ -96,8 +96,12 @@ def main() -> None:
         hl / "policy_export.py",
         hl / "cfg_live.py",
         {
+            "w36c_peak_hl151_aux4_s6000": (26, 9_964_288, True),
+            "w35c_peak_hl181_aux4_s5200": (26, 9_964_288, True),
+            "w34b_peak_critic768b3_hl151_aux4_s4200": (26, 9_964_288, True),
             "w33c_peak_hl121_aux4_s5000": (26, 9_964_288, True),
             "w32c_peak_hl151_aux4_s4400": (26, 9_964_288, True),
+            "w39a_speedrun_hl81r10_wmb9_s650": (14, 6_351_616, False),
             "w27a_speedrun_hl81_s654": (14, 6_351_616, False),
             "w26a_speedrun_hl81_s674": (14, 6_351_616, False),
         },
@@ -107,7 +111,16 @@ def main() -> None:
     summary = json.loads((HERE / "outcome_summary.json").read_text())
     assert summary["dataset_verification"]["n_clips"] == 129487
     assert summary["dataset_verification"]["raw_clip_names_included"] is False
-    print(f"ALL 8 CANDIDATE RECIPES PASSED ({summary['campaign_totals']['waves']} waves, {summary['campaign_totals']['total_records']} records)")
+    totals = summary["campaign_totals"]
+    assert totals["waves"] == len(summary["waves"]) == 40
+    assert (
+        totals["completed_full_library_evals"]
+        + totals["hardware_oom_boundary_records"]
+        + totals["sim2sim_contract_boundary_records"]
+        == totals["total_records"]
+        == 122
+    )
+    print(f"ALL 12 CANDIDATE RECIPES PASSED ({totals['waves']} waves, {totals['total_records']} records)")
 
 
 if __name__ == "__main__":
