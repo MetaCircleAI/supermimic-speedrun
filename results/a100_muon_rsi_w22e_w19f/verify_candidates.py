@@ -1,10 +1,11 @@
-"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE & Waves 23-40 HL-Gauss v2/v3)."""
+"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE, 23-40 HL-Gauss v2/v3, 41-73 Engine v2 v4)."""
 from __future__ import annotations
 
 import hashlib
 import importlib.util
 import json
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -108,19 +109,53 @@ def main() -> None:
         verify_sha_of="w33c_peak_hl121_aux4_s5000",
     )
 
+    engv2 = HERE / "engine_v2_upgrade"
+    v4_expected = {
+        "w62b_peak_engv2_p704b3_c640b4_hl301r10_s11500": (26, 11_678_336, True),
+        "w57b_peak_c896b4_hl321r10_s10000": (26, 9_964_288, True),
+        "w57c_peak_p672b3_c768b4_hl281r10_s10000": (26, 10_802_880, True),
+        "w50b_peak_c768b4_hl251r10_s8800": (26, 9_964_288, True),
+        "w64a_speedrun_engv2fc_n8192_wmb9_ce3_s642": (14, 6_351_616, False),
+    }
+    _check_suite(
+        engv2,
+        engv2 / "policy_export.py",
+        engv2 / "cfg_live.py",
+        v4_expected,
+        verify_sha_of="w62b_peak_engv2_p704b3_c640b4_hl301r10_s11500",
+    )
+
+    launcher = _load_module("launch_recipe_v4", engv2 / "launch_recipe.py")
+    with tempfile.TemporaryDirectory() as tmp:
+        tdir = Path(tmp)
+        (tdir / "uni").mkdir()
+        motion = tdir / "motion.pt"
+        motion.write_bytes(b"cpu-stage-check")
+        for rname in v4_expected:
+            out = tdir / ("staged_" + rname)
+            _, _, code_id = launcher.stage_workspace(
+                engv2 / "recipes" / rname, tdir / "uni", motion, out, verify_data_sha=False
+            )
+            launcher.verify_staged_identity(out, code_id)
+            print(f"PASS stage {rname}: code_id={code_id[:16]}")
+
     summary = json.loads((HERE / "outcome_summary.json").read_text())
     assert summary["dataset_verification"]["n_clips"] == 129487
     assert summary["dataset_verification"]["raw_clip_names_included"] is False
+    for rel, expected_sha in summary["runtime_sha256_engine_v2_upgrade"].items():
+        actual_sha = hashlib.sha256((HERE / rel).read_bytes()).hexdigest()
+        assert actual_sha == expected_sha, f"{rel}: runtime sha mismatch"
     totals = summary["campaign_totals"]
-    assert totals["waves"] == len(summary["waves"]) == 40
+    assert totals["waves"] == len(summary["waves"]) == 73
     assert (
         totals["completed_full_library_evals"]
         + totals["hardware_oom_boundary_records"]
         + totals["sim2sim_contract_boundary_records"]
         == totals["total_records"]
-        == 122
+        == 169
     )
-    print(f"ALL 12 CANDIDATE RECIPES PASSED ({totals['waves']} waves, {totals['total_records']} records)")
+    n_checked = 4 + 8 + len(v4_expected)
+    print(f"ALL {n_checked} CANDIDATE RECIPES PASSED ({totals['waves']} waves, {totals['total_records']} records)")
 
 
 if __name__ == "__main__":
