@@ -1,4 +1,4 @@
-"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE, 23-40 HL-Gauss v2/v3, 41-73 Engine v2 v4)."""
+"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE, 23-40 HL-Gauss v2/v3, 41-74 Engine v2 v4)."""
 from __future__ import annotations
 
 import hashlib
@@ -115,6 +115,7 @@ def main() -> None:
         "w57b_peak_c896b4_hl321r10_s10000": (26, 9_964_288, True),
         "w57c_peak_p672b3_c768b4_hl281r10_s10000": (26, 10_802_880, True),
         "w50b_peak_c768b4_hl251r10_s8800": (26, 9_964_288, True),
+        "w74a_speedrun_engv2fc_p768b2_n8192_w24_s628": (14, 8_894_976, False),
         "w64a_speedrun_engv2fc_n8192_wmb9_ce3_s642": (14, 6_351_616, False),
     }
     _check_suite(
@@ -146,13 +147,13 @@ def main() -> None:
         actual_sha = hashlib.sha256((HERE / rel).read_bytes()).hexdigest()
         assert actual_sha == expected_sha, f"{rel}: runtime sha mismatch"
     totals = summary["campaign_totals"]
-    assert totals["waves"] == len(summary["waves"]) == 73
+    assert totals["waves"] == len(summary["waves"]) == 74
     assert (
         totals["completed_full_library_evals"]
         + totals["hardware_oom_boundary_records"]
         + totals["sim2sim_contract_boundary_records"]
         == totals["total_records"]
-        == 169
+        == 170
     )
     n_checked = 4 + 8 + len(v4_expected)
     print(f"ALL {n_checked} CANDIDATE RECIPES PASSED ({totals['waves']} waves, {totals['total_records']} records)")

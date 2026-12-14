@@ -1,5 +1,5 @@
 {
-  "schema": "supermimic-a100-muon-rsi/v4-enginev2-568m-09740",
+  "schema": "supermimic-a100-muon-rsi/v4-enginev2-558m-09740",
   "status": "candidate_a100_pending_h100_certification",
   "hardware": "1x NVIDIA A100-SXM4-40GB",
   "pinned_upstream_revision": "d78a5e2bc26ee26c3a94ae10418b7fb9018836ee",
@@ -39,9 +39,9 @@
     "engine_v2_upgrade/run.sh": "6e2d9e7499df9cb7ebb5c5bf076f21888ae8da4533a4c71d2a85beeb14730826"
   },
   "campaign_totals": {
-    "waves": 73,
-    "total_records": 169,
-    "completed_full_library_evals": 165,
+    "waves": 74,
+    "total_records": 170,
+    "completed_full_library_evals": 166,
     "hardware_oom_boundary_records": 2,
     "sim2sim_contract_boundary_records": 2
   },
@@ -461,7 +461,39 @@
       ],
       "checkpoint_sha256": "e48b61ecb63772db691d42f9f8658e800f986b31a438f1621313e6cd2b12aa4f"
     },
-    "speedrun_1_a100_5684m_pass": {
+    "speedrun_1_a100_5579m_p768b2_pass": {
+      "variant": "w74a_speedrun_enginev2fc_p768b2_n8192_utd08_b500_w24_hl81r10_wmb9_ce3_s628",
+      "recipe_dir": "engine_v2_upgrade/recipes/w74a_speedrun_engv2fc_p768b2_n8192_w24_s628",
+      "iterations": 628,
+      "algo_seed": 1,
+      "env_seed": 1,
+      "speedrun_seconds_a100": 334.7511992678046,
+      "speedrun_minutes_a100": 5.5791866544634106,
+      "norm_return": 0.9374361038208008,
+      "norm_return_framew": 0.9405725002288818,
+      "n_failed": 354,
+      "failure_rate": 0.002733865175654699,
+      "passes_target_0_9363": true,
+      "quantiles": {
+        "p0_2": 0.356351,
+        "p1": 0.671209,
+        "p5": 0.797195,
+        "median": 0.961759,
+        "count_ge_0_95": 76453,
+        "count_ge_0_99": 19432
+      },
+      "max_cuda_allocated_gb": 19.75,
+      "pi_muon": [
+        14,
+        8894976
+      ],
+      "wm_muon": [
+        2,
+        8388608
+      ],
+      "checkpoint_sha256": "5fbc559f8f289211e417ea8e247a27b86663b59eaa618ff5329eb46753930c39"
+    },
+    "speedrun_2_a100_5684m_sub300_fail": {
       "variant": "w64a_speedrun_enginev2fc_n8192_utd08_b500_w32_hl81r10_wmb9_ce3_s642",
       "recipe_dir": "engine_v2_upgrade/recipes/w64a_speedrun_engv2fc_n8192_wmb9_ce3_s642",
       "iterations": 642,
@@ -493,7 +525,7 @@
       ],
       "checkpoint_sha256": "7bfb743ad2571356517818692ce54f1b72d72e0a4287b1539f3a6f45c45ee375"
     },
-    "speedrun_2_a100_5825m_pigraph": {
+    "speedrun_3_a100_5825m_pigraph": {
       "variant": "w61a_speedrun_enginev2_pigraph_n8192_utd08_b500_w32_hl81r10_wmb9_ce3_s640",
       "iterations": 640,
       "algo_seed": 1,
@@ -524,7 +556,7 @@
       ],
       "checkpoint_sha256": "4032adcb492082badc6336a5d0488c8260e59c7e0296dee2ed5cce41c80b1e91"
     },
-    "speedrun_3_a100_6567m_batch_scaling": {
+    "speedrun_4_a100_6567m_batch_scaling": {
       "variant": "w47a_speedrun_n8192_utd08_b500_w32_hl81r10_wmb9_ce3_s640",
       "iterations": 640,
       "algo_seed": 1,
@@ -4680,6 +4712,37 @@
         "median": 0.960283,
         "count_ge_0_95": 74377,
         "count_ge_0_99": 18799
+      }
+    ],
+    "wave74": [
+      {
+        "variant": "w74a_speedrun_enginev2fc_p768b2_n8192_utd08_b500_w24_hl81r10_wmb9_ce3_s628",
+        "gpu": 4,
+        "status": "done",
+        "iterations": 628,
+        "norm_return": 0.9374361038208008,
+        "norm_return_framew": 0.9405725002288818,
+        "n_failed": 354,
+        "failure_rate": 0.002733865175654699,
+        "speedrun_seconds": 334.7511992678046,
+        "speedrun_minutes": 5.5791866544634106,
+        "training_wall_seconds": 318.37036776542664,
+        "evaluation_wall_seconds": 1412.370966911316,
+        "max_cuda_allocated_gb": 19.75,
+        "pi_muon_tensors": 14,
+        "pi_muon_params": 8894976,
+        "wm_muon_tensors": 2,
+        "wm_muon_params": 8388608,
+        "v_muon_tensors": null,
+        "v_muon_params": null,
+        "checkpoint_sha256": "5fbc559f8f289211e417ea8e247a27b86663b59eaa618ff5329eb46753930c39",
+        "passes_target": true,
+        "p0_2": 0.356351,
+        "p1": 0.671209,
+        "p5": 0.797195,
+        "median": 0.961759,
+        "count_ge_0_95": 76453,
+        "count_ge_0_99": 19432
       }
     ]
   }
