@@ -1,4 +1,4 @@
-"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE, 23-40 HL-Gauss v2/v3, 41-74 Engine v2 v4)."""
+"""Standalone CPU verification for A100 Muon RSI candidate recipes (Waves 1-22 MSE, 23-40 HL-Gauss v2/v3, 41-98 Engine v2 v4/v5)."""
 from __future__ import annotations
 
 import hashlib
@@ -110,11 +110,15 @@ def main() -> None:
     )
 
     engv2 = HERE / "engine_v2_upgrade"
-    v4_expected = {
+    engv2_expected = {
+        "w79b_peak_engv2_p704b3_c640b4_hl301r10_s16000": (26, 11_678_336, True),
+        "w84b_peak_engv2_p704b3_c640b4_hl301r10_ce4_wmb12_s14000": (26, 11_678_336, True),
         "w62b_peak_engv2_p704b3_c640b4_hl301r10_s11500": (26, 11_678_336, True),
         "w57b_peak_c896b4_hl321r10_s10000": (26, 9_964_288, True),
         "w57c_peak_p672b3_c768b4_hl281r10_s10000": (26, 10_802_880, True),
         "w50b_peak_c768b4_hl251r10_s8800": (26, 9_964_288, True),
+        "w98a_speedrun_engv2fc_skiplast_p768b2_n8192_b476_w24_wmb6_wm3072_s632": (14, 8_894_976, False),
+        "w95a_speedrun_engv2fc_p768b2_n8192_b476_w24_wmb6_wm3072_s638": (14, 8_894_976, False),
         "w74a_speedrun_engv2fc_p768b2_n8192_w24_s628": (14, 8_894_976, False),
         "w64a_speedrun_engv2fc_n8192_wmb9_ce3_s642": (14, 6_351_616, False),
     }
@@ -122,17 +126,17 @@ def main() -> None:
         engv2,
         engv2 / "policy_export.py",
         engv2 / "cfg_live.py",
-        v4_expected,
+        engv2_expected,
         verify_sha_of="w62b_peak_engv2_p704b3_c640b4_hl301r10_s11500",
     )
 
-    launcher = _load_module("launch_recipe_v4", engv2 / "launch_recipe.py")
+    launcher = _load_module("launch_recipe_v5", engv2 / "launch_recipe.py")
     with tempfile.TemporaryDirectory() as tmp:
         tdir = Path(tmp)
         (tdir / "uni").mkdir()
         motion = tdir / "motion.pt"
         motion.write_bytes(b"cpu-stage-check")
-        for rname in v4_expected:
+        for rname in engv2_expected:
             out = tdir / ("staged_" + rname)
             _, _, code_id = launcher.stage_workspace(
                 engv2 / "recipes" / rname, tdir / "uni", motion, out, verify_data_sha=False
@@ -146,16 +150,17 @@ def main() -> None:
     for rel, expected_sha in summary["runtime_sha256_engine_v2_upgrade"].items():
         actual_sha = hashlib.sha256((HERE / rel).read_bytes()).hexdigest()
         assert actual_sha == expected_sha, f"{rel}: runtime sha mismatch"
+    assert "engine_v2_upgrade/hooks_speedrun_engv2fc_skiplast.py" in summary["runtime_sha256_engine_v2_upgrade"]
     totals = summary["campaign_totals"]
-    assert totals["waves"] == len(summary["waves"]) == 74
+    assert totals["waves"] == len(summary["waves"]) == 98
     assert (
         totals["completed_full_library_evals"]
         + totals["hardware_oom_boundary_records"]
         + totals["sim2sim_contract_boundary_records"]
         == totals["total_records"]
-        == 170
+        == 199
     )
-    n_checked = 4 + 8 + len(v4_expected)
+    n_checked = 4 + 8 + len(engv2_expected)
     print(f"ALL {n_checked} CANDIDATE RECIPES PASSED ({totals['waves']} waves, {totals['total_records']} records)")
 
 

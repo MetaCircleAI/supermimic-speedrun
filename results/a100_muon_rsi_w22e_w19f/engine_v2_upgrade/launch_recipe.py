@@ -1,4 +1,4 @@
-"""Stage and optionally execute any v4 Engine v2 / HL-Gauss recipe with hash-verified runtime files."""
+"""Stage and optionally execute any v4/v5 Engine v2 / HL-Gauss recipe with hash-verified runtime files."""
 from __future__ import annotations
 
 import argparse
@@ -22,8 +22,12 @@ KNOWN_DATA_SHA256 = {
 }
 HOOK_FOR_PREFIX = {
     "w62b": "hooks_peak_engv2.py",
+    "w79b": "hooks_peak_engv2.py",
+    "w84b": "hooks_peak_engv2.py",
     "w64a": "hooks_speedrun_engv2fc.py",
     "w74a": "hooks_speedrun_engv2fc.py",
+    "w95a": "hooks_speedrun_engv2fc.py",
+    "w98a": "hooks_speedrun_engv2fc_skiplast.py",
     "w57b": "hooks_peak_hlgauss_compiled.py",
     "w57c": "hooks_peak_hlgauss_compiled.py",
     "w50b": "hooks_peak_hlgauss_compiled.py",
