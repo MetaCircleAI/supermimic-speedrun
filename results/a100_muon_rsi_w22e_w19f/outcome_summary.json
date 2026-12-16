@@ -1,0 +1,180 @@
+{
+  "schema": "supermimic-a100-muon-rsi/v6-3crown-h100-cert",
+  "status": "candidate_a100_pending_h100_certification",
+  "hardware": "1x NVIDIA A100-SXM4-40GB",
+  "pinned_upstream_revision": "d78a5e2bc26ee26c3a94ae10418b7fb9018836ee",
+  "dataset_verification": {
+    "n_clips": 129487,
+    "n_frames": 47343979,
+    "compact_tensor_data_sha256": "a5d98eae5332bba74aff74a9fab0726638b33346e829636083e529857cebbf9e",
+    "evaluator_version": "infra_v3_terminal_bin_fix",
+    "eval_seed": 0,
+    "eval_num_envs_a100": 8192,
+    "eval_num_envs_h100_official": 16384,
+    "raw_clip_names_included": false,
+    "archive_sha256": "52580ea8bced72ea9e2ff1e7b68f01c51c7f1099581e9a46b7c87e1dec106d8a",
+    "library_sha256_a100_rebuilt": "e9527680ea9e4641c9f8b633235ac7cdcdb576a689d6dbffc84ea3c6aa71122b",
+    "library_sha256_h100_canonical": "5d815fd8039c4e4938a6c049935b8d712f81f483116ce69518c8a8298290017a",
+    "bytes": 6729419703
+  },
+  "h100_baselines": {
+    "speedrun_certified_cfg07_muon": {
+      "iterations": 1325,
+      "speedrun_seconds_h100": 583.314,
+      "speedrun_minutes_h100": 9.72,
+      "norm_return": 0.9382727742,
+      "n_failed": 657
+    },
+    "speedrun_engine_v2_cfg07": {
+      "iterations": 1325,
+      "speedrun_seconds_h100": 545.4,
+      "speedrun_minutes_h100": 9.09,
+      "fast1024_return": 0.938,
+      "fast1024_failed": "4/1024"
+    },
+    "peak_16k_official": {
+      "iterations": 16000,
+      "wall_minutes_h100": 164.91,
+      "norm_return": 0.9609,
+      "norm_return_framew": 0.96,
+      "n_failed": 84
+    },
+    "peak_qknorm_3l_anat_fast1024": {
+      "iterations": 5600,
+      "wall_minutes_h100": 66.0,
+      "fast1024_return": 0.9626,
+      "fast1024_failed": "0/1024"
+    }
+  },
+  "runtime_sha256": {
+    "engine_v2_upgrade/cfg_live.py": "f1b1fe5f152e602f41c9eb8e8a60bd16205e7e678e1deb02ef569a0f09d2ee9a",
+    "engine_v2_upgrade/common_v4.py": "e21a396e9119cb9ab2fe7177d804e748d3ce52c49703235e3b2d1816115be5a2",
+    "engine_v2_upgrade/engine_ovl45/learner_optimized.build.json": "faa93300d5b1e3added9bce25ccb6d3b780c8b0a9519b5b855b0f7b4c719eb66",
+    "engine_v2_upgrade/engine_ovl45/learner_optimized.py": "c9d4b61d6273135a3bfbe804f321f59aaea5034ede73c994d4fd0f22c742fce9",
+    "engine_v2_upgrade/engine_ovl45/wmgraph.build.json": "77545ef19ca267f47bfe54372cd50edcfb0787c2fd4b6ffb8bff7a439aeb6a7b",
+    "engine_v2_upgrade/engine_ovl45_gcthr/learner_optimized.build.json": "a53cdef8f148e7cfbdd6443bfc418861c1e218a978e78f5b96a09e7ac28291c9",
+    "engine_v2_upgrade/engine_ovl45_gcthr/learner_optimized.py": "9837f5407c2df80a6055084863ad761813715899c144517345d9624b5d9bd9eb",
+    "engine_v2_upgrade/engine_ovl45_gcthr/wmgraph.build.json": "e9d484cd22b3a20e22a83b4ce242fc3e6a2611076f2caa96dbd316be9b0e8f02",
+    "engine_v2_upgrade/eval_one_v4.py": "e38d8e17ce568d71958e0616186bab1b677aee98f93870dc4259f1e407ac2450",
+    "engine_v2_upgrade/hooks_peak_engv2.py": "2c15a97391b0c5a043ec276a9b151ca00119af48b5e291b06d4f1f3d0a146c6f",
+    "engine_v2_upgrade/hooks_speedrun_engv2fc_cgcollect_wm7ovl_ac.py": "e16c075d1fda0056ac9f33ef1dd1779da3ccdc438826558c4018b8f1aa745158",
+    "engine_v2_upgrade/launch_recipe.py": "3e7bad08ccae66a053edf76491042d2c755985076f15d13190148f4aa6982314",
+    "engine_v2_upgrade/policy_export.py": "f3ec7d167218e64e7bd8d47a179abde7ceb93e8e358c6f227e63f7c2084edfe4",
+    "engine_v2_upgrade/run.sh": "07c042b0bee8817f32e999603dd0c716e48435226a4645bc0ce4db5fc94ae89f"
+  },
+  "crown_jewel_candidates": {
+    "w131a_fastest_speedrun": {
+      "variant": "w131a_speedrun_enginev2fc_cgcollect_wm7ovl45_ac_bsync_skiplast_gcthr_p768b2_wm2048x3_n10240_utd10_b381_w19_hl81r10_wmb7_wm3072_ce3_s612",
+      "recipe_dir": "engine_v2_upgrade/recipes/w131a_speedrun_enginev2fc_cgcollect_wm7ovl45_ac_bsync_skiplast_gcthr_p768b2_wm2048x3_n10240_utd10_b381_w19_hl81r10_wmb7_wm3072_ce3_s612",
+      "hooks_file": "engine_v2_upgrade/hooks_speedrun_engv2fc_cgcollect_wm7ovl_ac.py",
+      "engine_overlay": "engine_v2_upgrade/engine_ovl45_gcthr",
+      "iterations": 612,
+      "algo_seed": 1,
+      "env_seed": 1,
+      "speedrun_seconds_a100": 252.09097919240594,
+      "speedrun_minutes_a100": 4.201516319873432,
+      "speedup_vs_h100_engine_v2": 2.1635,
+      "speedup_vs_h100_certified_cfg07_muon": 2.3139,
+      "training_wall_seconds_a100": 251.0251829624176,
+      "evaluation_wall_seconds_a100": 1453.4810061454773,
+      "norm_return": 0.9364270567893982,
+      "margin_over_09363_bps": 1.27,
+      "norm_return_framew": 0.9390236139297485,
+      "n_failed": 276,
+      "failure_rate": 0.0021314881030528162,
+      "passes_target": true,
+      "quantiles": {
+        "p0_2": 0.459271,
+        "p1": 0.671554,
+        "p5": 0.796992,
+        "median": 0.960163,
+        "ge_0_95": 74612,
+        "ge_0_99": 17746
+      },
+      "muon_audit": {
+        "opt_pi_tensors": 14,
+        "opt_pi_params": 8894976,
+        "opt_wm_tensors": 2,
+        "opt_wm_params": 8388608
+      },
+      "max_cuda_allocated_gb": 19.69,
+      "checkpoint_sha256": "139233b5dbf221ac941a2d83aa67318bc961dc6e077ddd3fc0141c0f97acd6ef"
+    },
+    "w110a_safety_margin_speedrun": {
+      "variant": "w110a_speedrun_enginev2fc_cgcollect_wm7ovl45_ac_bsync_skiplast_p768b2_n8192_utd08_b476_w24_hl81r10_wmb7_wm3072_ce3_s626",
+      "recipe_dir": "engine_v2_upgrade/recipes/w110a_speedrun_enginev2fc_cgcollect_wm7ovl45_ac_bsync_skiplast_p768b2_n8192_utd08_b476_w24_hl81r10_wmb7_wm3072_ce3_s626",
+      "hooks_file": "engine_v2_upgrade/hooks_speedrun_engv2fc_cgcollect_wm7ovl_ac.py",
+      "engine_overlay": "engine_v2_upgrade/engine_ovl45",
+      "iterations": 626,
+      "algo_seed": 1,
+      "env_seed": 1,
+      "speedrun_seconds_a100": 266.76073494926095,
+      "speedrun_minutes_a100": 4.446012249154349,
+      "speedup_vs_h100_engine_v2": 2.0445,
+      "speedup_vs_h100_certified_cfg07_muon": 2.1867,
+      "training_wall_seconds_a100": 266.3584008216858,
+      "evaluation_wall_seconds_a100": 1440.8946838378906,
+      "norm_return": 0.9382743835449219,
+      "margin_over_09363_bps": 19.74,
+      "norm_return_framew": 0.9411101341247559,
+      "n_failed": 337,
+      "failure_rate": 0.0026025778649594166,
+      "passes_target": true,
+      "quantiles": {
+        "p0_2": 0.413986,
+        "p1": 0.679686,
+        "p5": 0.802417,
+        "median": 0.961831,
+        "ge_0_95": 76331,
+        "ge_0_99": 20561
+      },
+      "muon_audit": {
+        "opt_pi_tensors": 14,
+        "opt_pi_params": 8894976,
+        "opt_wm_tensors": 2,
+        "opt_wm_params": 8388608
+      },
+      "max_cuda_allocated_gb": 19.64,
+      "checkpoint_sha256": "aa5b6850201e2112d1f61d923570ca2f253e6358f4a99951b08c2b3d22a13a4e"
+    },
+    "w119b_peak_frontier": {
+      "variant": "w119b_w10e_engv2_p704b3_c640b4_hl301r10_ce5_wmb11_aux4_n0054_ema9966_s25000",
+      "recipe_dir": "engine_v2_upgrade/recipes/w119b_w10e_engv2_p704b3_c640b4_hl301r10_ce5_wmb11_aux4_n0054_ema9966_s25000",
+      "hooks_file": "engine_v2_upgrade/hooks_peak_engv2.py",
+      "engine_overlay": null,
+      "iterations": 25000,
+      "algo_seed": 1,
+      "env_seed": 1,
+      "speedrun_seconds_a100": 36340.69634904154,
+      "speedrun_minutes_a100": 605.6782724840256,
+      "training_wall_seconds_a100": 36306.39997315407,
+      "evaluation_wall_seconds_a100": 1451.3553628921509,
+      "norm_return": 0.9765433073043823,
+      "delta_vs_h100_16k_pp": 1.5643,
+      "norm_return_framew": 0.9792521595954895,
+      "delta_framew_vs_h100_16k_pp": 1.9252,
+      "n_failed": 34,
+      "failure_rate": 0.0002625746213905643,
+      "survival_rate": 0.999737,
+      "passes_target": true,
+      "quantiles": {
+        "p0_2": 0.805751,
+        "p1": 0.868205,
+        "p5": 0.920307,
+        "median": 0.987366,
+        "ge_0_95": 113191,
+        "ge_0_99": 54161
+      },
+      "muon_audit": {
+        "opt_pi_tensors": 26,
+        "opt_pi_params": 11678336,
+        "opt_wm_tensors": 6,
+        "opt_wm_params": 31457280,
+        "opt_v_tensors": 12,
+        "opt_v_params": 9830400
+      },
+      "max_cuda_allocated_gb": 33.62,
+      "checkpoint_sha256": "8d3b39050fe6664f5618797f2655f5d20808a7779b5bde1155a8f44c4695ce58"
+    }
+  }
+}
