@@ -1,0 +1,11 @@
+{
+  "profile": "engineering_wmgraph_v1",
+  "sha256": {
+    "wm_graph.py": "6d901e0d1ebb76a33b699b01a801c69ace05e37cbf71fcfff7dbfa6ae0d6a798",
+    "install_fast.py": "f1b928d919cb4b8cd08ca499ade833d4315562b7cc56c9fb1a646a0386ecfe0c",
+    "learner_optimized.py": "9837f5407c2df80a6055084863ad761813715899c144517345d9624b5d9bd9eb",
+    "learner_optimized.build.json": "a53cdef8f148e7cfbdd6443bfc418861c1e218a978e78f5b96a09e7ac28291c9",
+    "train_entry_wmgraph.py": "8fb4f64973fa7e7da7cb59feb7aac67029e4523d3562719a40590b4197425da8"
+  },
+  "scope": "WM graph plus grouped finite guards and telemetry; unchanged training recipe"
+}

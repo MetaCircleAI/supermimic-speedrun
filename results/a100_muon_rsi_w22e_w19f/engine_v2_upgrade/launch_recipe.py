@@ -1,4 +1,4 @@
-"""Stage and optionally execute any v4/v5 Engine v2 / HL-Gauss recipe with hash-verified runtime files."""
+"""Stage and optionally execute any of the 3 A100 Muon RSI crown-jewel candidates (w131a, w110a, w119b)."""
 from __future__ import annotations
 
 import argparse
@@ -21,16 +21,14 @@ KNOWN_DATA_SHA256 = {
     "e9527680ea9e4641c9f8b633235ac7cdcdb576a689d6dbffc84ea3c6aa71122b",  # A100 rebuilt bones_seed_compact.pt
 }
 HOOK_FOR_PREFIX = {
-    "w62b": "hooks_peak_engv2.py",
-    "w79b": "hooks_peak_engv2.py",
-    "w84b": "hooks_peak_engv2.py",
-    "w64a": "hooks_speedrun_engv2fc.py",
-    "w74a": "hooks_speedrun_engv2fc.py",
-    "w95a": "hooks_speedrun_engv2fc.py",
-    "w98a": "hooks_speedrun_engv2fc_skiplast.py",
-    "w57b": "hooks_peak_hlgauss_compiled.py",
-    "w57c": "hooks_peak_hlgauss_compiled.py",
-    "w50b": "hooks_peak_hlgauss_compiled.py",
+    "w131a": "hooks_speedrun_engv2fc_cgcollect_wm7ovl_ac.py",
+    "w110a": "hooks_speedrun_engv2fc_cgcollect_wm7ovl_ac.py",
+    "w119b": "hooks_peak_engv2.py",
+}
+ENGINE_OVERLAY_FOR_PREFIX = {
+    "w131a": "engine_ovl45_gcthr",
+    "w110a": "engine_ovl45",
+    "w119b": None,
 }
 
 
@@ -69,6 +67,14 @@ def select_hook_file(recipe_name: str) -> Path:
     return HERE / HOOK_FOR_PREFIX[prefix]
 
 
+def select_engine_overlay(recipe_name: str) -> Path | None:
+    prefix = recipe_name.split("_", 1)[0]
+    if prefix not in ENGINE_OVERLAY_FOR_PREFIX:
+        raise SystemExit(f"No engine overlay registered for recipe prefix {prefix!r}")
+    sub = ENGINE_OVERLAY_FOR_PREFIX[prefix]
+    return (HERE / sub) if sub is not None else None
+
+
 def render_policy_export(spec: dict) -> str:
     template = (HERE / "policy_export.py").read_text(encoding="utf-8")
     marker = "SETTING = "
@@ -83,9 +89,23 @@ def render_policy_export(spec: dict) -> str:
     return rendered
 
 
+def verify_engine_receipts(eng_dir: Path) -> None:
+    fast = json.loads((eng_dir / "learner_optimized.build.json").read_text(encoding="utf-8"))
+    lp_sha = sha256_file(eng_dir / "learner_optimized.py")
+    assert lp_sha == fast["variant_sha256"], "learner_optimized.py variant_sha256 mismatch"
+    wmg = json.loads((eng_dir / "wmgraph.build.json").read_text(encoding="utf-8"))
+    for fname, expected in wmg["sha256"].items():
+        assert sha256_file(eng_dir / fname) == expected, f"wmgraph.build.json mismatch for {fname}"
+
+
 def stage_workspace(recipe_dir: Path, source: Path, motion: Path, out: Path, verify_data_sha: bool = True) -> tuple[str, int, str]:
     spec = json.loads((recipe_dir / "candidate_spec.json").read_text(encoding="utf-8"))
     recipe = json.loads((recipe_dir / "recipe.json").read_text(encoding="utf-8"))
+    overrides = recipe["overrides"]
+    assert float(overrides.get("algo.horizon", 32)) == 32.0, "CFG Rubric #80: algo.horizon must be 32"
+    assert list(overrides.get("algo.wm_hidden", [2048, 2048, 2048])) == [2048, 2048, 2048], (
+        "CFG Rubric #66: algo.wm_hidden must be [2048, 2048, 2048]"
+    )
     out.mkdir(parents=True, exist_ok=False)
     (out / "source").symlink_to(source, target_is_directory=True)
     (out / "data").mkdir()
@@ -94,6 +114,11 @@ def stage_workspace(recipe_dir: Path, source: Path, motion: Path, out: Path, ver
     code = out / "code"
     (code / "runtime").mkdir(parents=True)
     shutil.copytree(REPO_TRAIN / "engine", code / "engine", ignore=shutil.ignore_patterns("__pycache__"))
+    overlay = select_engine_overlay(recipe_dir.name)
+    if overlay is not None:
+        for fname in ("learner_optimized.py", "learner_optimized.build.json", "wmgraph.build.json"):
+            shutil.copyfile(overlay / fname, code / "engine" / fname)
+    verify_engine_receipts(code / "engine")
     for fname in ("train_entry.py", "launch_train.py", "pipeline.py", "run_variant.py"):
         shutil.copyfile(REPO_TRAIN / fname, code / fname)
     for fname in ("frozen_cfg.py", "boundary_fix.py", "policy_dag.py", "specs.py"):
